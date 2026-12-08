@@ -1,0 +1,12 @@
+{
+  "name": "rs-agent-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "新型配电系统恢复智能体（DSH 底座）",
+  "dsh": {
+    "bundle": {
+      "patch": "./config/cordis.patch.yml"
+    }
+  }
+}

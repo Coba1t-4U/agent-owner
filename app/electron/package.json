@@ -1,0 +1,10 @@
+{
+  "name": "rs-agent-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.js",
+  "description": "新型配电系统恢复智能体 · 桌面壳",
+  "devDependencies": {
+    "electron": "^31.0.0"
+  }
+}

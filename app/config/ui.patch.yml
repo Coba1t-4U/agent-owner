@@ -1,0 +1,13 @@
+# 新型配电系统恢复智能体 · 界面层
+- id: ui-brand-official
+  disabled: true
+- id: locale
+  config:
+    preference: zh
+- id: agent-default-model
+  config:
+    provider: deepseek-official
+    model: deepseek-flash
+- insert:
+    - id: ui-restore-brand
+      name: 'C:/Users/Chen/Desktop/配网承载力智能体/配网承载力智能体Agent/deepseek-harness/packages/client/ui-restore-brand/lib/index.js'
