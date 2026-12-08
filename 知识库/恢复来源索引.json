@@ -1475,13 +1475,13 @@
     "format": "中文导读",
     "doi": "10.12204/j.issn.1000-7229.2025.09.002"
   },
-  "文献/配电恢复业务/H03-OpenDSS原生模型复算与恢复方案验收.md": {
+  "文献/配电恢复业务/H06-OpenDSS原生模型复算与恢复方案验收.md": {
     "title": "OpenDSS 原生模型复算与恢复方案验收",
     "category": "工程导读",
     "citation": "EPRI OpenDSS 测试算例与新型配电系统恢复智能体 1.3.0 内置 11、21 的验收记录",
     "source_url": "https://opendss.epri.com/ExamplesDocsandTestCases.html",
     "stages": "原生模型导入、基础潮流复算、越限补选、馈线回放。",
-    "id": "H03",
+    "id": "H06",
     "format": "公开资料与内置算例验收导读"
   }
 }
