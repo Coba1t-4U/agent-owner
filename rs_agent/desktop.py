@@ -8,9 +8,11 @@
 """
 from __future__ import annotations
 
+import json
 import queue
 import threading
 import tkinter as tk
+from datetime import datetime
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
@@ -68,6 +70,19 @@ def draw_bolt(cv: tk.Canvas, cx: float, cy: float, size: float, color="#ffffff")
     return cv.create_polygon(pts, fill=color, outline="")
 
 
+ICON_PATH = ROOT / "app" / "assets" / "icon.png"
+
+
+def brand_photo(px: int):
+    """按目标像素加载品牌图标（源图 128px）。"""
+    try:
+        img = tk.PhotoImage(file=str(ICON_PATH))
+        factor = max(1, round(128 / px))
+        return img.subsample(factor, factor) if factor > 1 else img
+    except Exception:
+        return None
+
+
 def brand_icon(parent, size: int, bg: str) -> tk.Canvas:
     cv = tk.Canvas(parent, width=size, height=size, bg=bg, highlightthickness=0, bd=0)
     pad = size * 0.06
@@ -83,6 +98,12 @@ class App(tk.Tk):
         self.geometry("1180x740")
         self.minsize(1000, 640)
         self.configure(bg=BG)
+        try:
+            self._app_icon = brand_photo(128)
+            if self._app_icon:
+                self.iconphoto(True, self._app_icon)
+        except Exception:
+            pass
 
         self.cases: list[str] = []
         self.selected: str | None = None
@@ -114,6 +135,19 @@ class App(tk.Tk):
         st.map("Treeview", background=[("selected", "#1d3a5c")])
         # 去掉 clam 主题给 Treeview 画的白色边框
         st.layout("Treeview", [("Treeview.treearea", {"sticky": "nswe"})])
+        # 下拉框深色（clam 默认白底）
+        st.configure("TCombobox", fieldbackground=PANEL2, background=PANEL2, foreground=TXT,
+                     arrowcolor=DIM, bordercolor=LINE, lightcolor=PANEL2, darkcolor=PANEL2,
+                     selectbackground=PANEL2, selectforeground=TXT, insertcolor=TXT)
+        st.map("TCombobox",
+               fieldbackground=[("readonly", PANEL2)],
+               foreground=[("readonly", TXT)],
+               background=[("readonly", PANEL2)],
+               arrowcolor=[("active", TXT)])
+        self.option_add("*TCombobox*Listbox.background", PANEL2)
+        self.option_add("*TCombobox*Listbox.foreground", TXT)
+        self.option_add("*TCombobox*Listbox.selectBackground", "#1d3a5c")
+        self.option_add("*TCombobox*Listbox.selectForeground", TXT)
 
     def _build_sidebar(self) -> None:
         side = tk.Frame(self, bg=SIDE, width=268)
@@ -122,17 +156,23 @@ class App(tk.Tk):
 
         head = tk.Frame(side, bg=SIDE)
         head.pack(fill="x", padx=14, pady=(16, 10))
-        brand_icon(head, 26, SIDE).pack(side="left")
+        self._head_icon = brand_photo(26)
+        if self._head_icon:
+            tk.Label(head, image=self._head_icon, bg=SIDE).pack(side="left")
+        else:
+            brand_icon(head, 26, SIDE).pack(side="left")
         tk.Label(head, text="新型配电系统恢复智能体", bg=SIDE, fg=TXT,
                  font=("Microsoft YaHei UI", 10, "bold"), anchor="w").pack(side="left", padx=(8, 0))
 
         # 新建分析（圆角主按钮）
         btn_cv = tk.Canvas(side, height=38, bg=SIDE, highlightthickness=0, bd=0)
         btn_cv.pack(fill="x", padx=14, pady=(4, 14))
-        self._primary_btn(btn_cv, "＋   新建分析", self._new)
+        self._primary_btn(btn_cv, "⊙   新会话", self._new)
 
-        for key, icon, label in [("cases", "▤", "算例"), ("detail", "◈", "校核明细"),
-                                 ("qa", "◇", "证据问答"), ("settings", "⚙", "设置")]:
+        for key, icon, label in [("plugin", "◈", "插件"), ("library", "▤", "库"),
+                                 ("tasks", "◫", "任务与结果"), ("skills", "✧", "技能"),
+                                 ("settings", "⚙", "设置"), ("auto", "◷", "自动化任务"),
+                                 ("more", "…", "更多")]:
             row = tk.Frame(side, bg=SIDE, height=34)
             row.pack(fill="x", padx=8)
             row.pack_propagate(False)
@@ -188,8 +228,11 @@ class App(tk.Tk):
         box = tk.Frame(self.view, bg=BG)
         box.place(relx=0.5, rely=0.42, anchor="center")
 
-        icon = brand_icon(box, 64, BG)
-        icon.pack()
+        self._hero_icon = brand_photo(64)
+        if self._hero_icon:
+            tk.Label(box, image=self._hero_icon, bg=BG).pack()
+        else:
+            brand_icon(box, 64, BG).pack()
 
         row = tk.Frame(box, bg=BG)
         row.pack(pady=(18, 0))
@@ -325,21 +368,145 @@ class App(tk.Tk):
     def _nav(self, key: str) -> None:
         for k, lbl in self.nav.items():
             lbl.configure(bg=SIDE, fg=TXT if k == key else DIM)
-        if key == "cases":
-            self.show_home()
-        elif key == "detail":
-            if self.result:
-                self.show_results()
-            else:
-                self.show_home()
-        elif key == "qa":
-            if self.result:
-                self.show_results()
-                self.entry.focus_set()
-            else:
-                self.show_home()
+        if key == "library":
+            self._show_library()
+        elif key == "tasks":
+            self._show_tasks()
+        elif key == "skills":
+            self._show_skills()
         elif key == "settings":
             self._show_settings()
+        elif key in ("plugin", "auto", "more"):
+            self._show_placeholder(key)
+
+    # ---------- 库 / 任务与结果 / 技能 / 占位 ----------
+    def _page_head(self, title: str, desc: str = "") -> tk.Frame:
+        box = tk.Frame(self.view, bg=BG)
+        box.pack(fill="both", expand=True, padx=22, pady=16)
+        tk.Label(box, text=title, bg=BG, fg=TXT, font=("Microsoft YaHei UI", 12, "bold")).pack(anchor="w")
+        if desc:
+            tk.Label(box, text=desc, bg=BG, fg=DIM2, font=FONT_S, anchor="w").pack(fill="x", pady=(4, 10))
+        return box
+
+    def _show_library(self) -> None:
+        self.active = "library"
+        self._clear()
+        box = self._page_head("库", "本机算例与知识库文档")
+        left = tk.Frame(box, bg=PANEL)
+        left.pack(side="left", fill="both", expand=True)
+        tk.Label(left, text="算例", bg=PANEL, fg=DIM, font=FONT_S, anchor="w").pack(fill="x", padx=14, pady=(12, 4))
+        for name in self.cases:
+            row = tk.Frame(left, bg=PANEL)
+            row.pack(fill="x", padx=10, pady=2)
+            lbl = tk.Label(row, text="  ▤  %s" % name, bg=PANEL2, fg=TXT, font=FONT, anchor="w", padx=6, pady=8)
+            lbl.pack(fill="x")
+            lbl.bind("<Button-1>", lambda e, n=name: self._pick_case(n))
+            lbl.bind("<Enter>", lambda e, w=lbl: w.configure(bg="#242830"))
+            lbl.bind("<Leave>", lambda e, w=lbl: w.configure(bg=PANEL2))
+
+        right = tk.Frame(box, bg=PANEL, width=420)
+        right.pack(side="left", fill="both", padx=(12, 0))
+        right.pack_propagate(False)
+        st = kbmod.stats()
+        tk.Label(right, text="知识库", bg=PANEL, fg=DIM, font=FONT_S, anchor="w").pack(fill="x", padx=14, pady=(12, 4))
+        tk.Label(right, text="%d 个文档 / %d 个片段" % (st["docs"], st["chunks"]),
+                 bg=PANEL, fg=TXT, font=FONT, anchor="w").pack(fill="x", padx=14)
+        docs = kbmod.list_docs()
+        lb = tk.Listbox(right, bg=PANEL2, fg=TXT, selectbackground="#1d3a5c",
+                        borderwidth=0, highlightthickness=0, font=FONT, activestyle="none")
+        lb.pack(fill="both", expand=True, padx=14, pady=(8, 12))
+        for d in docs:
+            lb.insert("end", "  %s（%d 段）" % (d["title"], d["chunks"]))
+        if not docs:
+            lb.insert("end", "  （空，可在「设置 → 知识库」里添加）")
+
+    def _pick_case(self, name: str) -> None:
+        self.selected = name
+        try:
+            idx = self.cases.index(name)
+            self.case_list.selection_clear(0, "end")
+            self.case_list.selection_set(idx)
+        except ValueError:
+            pass
+        self.show_home()
+
+    def _show_tasks(self) -> None:
+        self.active = "tasks"
+        self._clear()
+        box = self._page_head("任务与结果", "本机历史运行，双击查看候选与门禁")
+        cols = ("time", "case", "concl", "cand", "load")
+        tree = ttk.Treeview(box, columns=cols, show="headings", height=14)
+        for c, (t, w) in {"time": ("时间", 150), "case": ("算例", 240), "concl": ("结论", 130),
+                          "cand": ("候选", 70), "load": ("恢复 kW", 90)}.items():
+            tree.heading(c, text=t, anchor="w")
+            tree.column(c, width=w, anchor="w", stretch=True)
+        tree.pack(fill="both", expand=True)
+
+        rows = []
+        if RUNS.is_dir():
+            for d in sorted(RUNS.iterdir(), key=lambda x: x.stat().st_mtime, reverse=True):
+                f = d / "result.json"
+                if not f.is_file():
+                    continue
+                try:
+                    r = json.loads(f.read_text(encoding="utf-8"))
+                    s = r["summary"]
+                    rows.append((d, r, d.stat().st_mtime))
+                    tree.insert("", "end", iid=str(d), values=(
+                        datetime.fromtimestamp(d.stat().st_mtime).strftime("%m-%d %H:%M"),
+                        r["case"]["name"][:22], _concl_text(s["conclusion"]),
+                        s.get("candidate_count", 0), "%.0f" % s.get("restored_load_kw", 0)))
+                except Exception:
+                    continue
+
+        def open_row(_evt=None):
+            sel = tree.selection()
+            if not sel:
+                return
+            path = Path(sel[0])
+            f = path / "result.json"
+            if f.is_file():
+                self.result = json.loads(f.read_text(encoding="utf-8"))
+                self.run_dir = path
+                self.show_results()
+
+        tree.bind("<Double-1>", open_row)
+        if not rows:
+            tk.Label(box, text="还没有运行记录。回到首页点「开始分析」即可产生一条。",
+                     bg=BG, fg=DIM2, font=FONT_S).pack(pady=(8, 0))
+
+    def _show_skills(self) -> None:
+        self.active = "skills"
+        self._clear()
+        box = self._page_head("技能", "能力边界：哪些已实现，哪些只是设计文档里的规划")
+        skills = [
+            ("RS-STATE 断面治理", "已实现", "读模型/断面/故障/许可，冻结 state_id"),
+            ("RS-ISOLATE 隔离核查", "已实现", "G1：故障支路断开 + 反送路径 + 必须断开项"),
+            ("RS-PLAN 候选搜索", "已实现（枚举）", "单联络枚举 + 环网/多源校验；MILP 未实现"),
+            ("RS-POWER 三相校核", "已实现", "OpenDSS 三相潮流：电压、载流、损耗"),
+            ("RS-PROTECT 保护校核", "未实现", "缺定值组/短路参数，G3 恒为 not_evaluated"),
+            ("RS-DYNAMIC 动态验证", "未实现", "无动态模型"),
+            ("RS-RESOURCE 源储荷", "未实现", "储能 SOC/CLPU 未接入"),
+            ("RS-REPORT 报告与证据", "已实现（简版）", "result.json + report.md"),
+        ]
+        colors = {"已实现": ACCENT, "已实现（枚举）": ACCENT, "已实现（简版）": ACCENT,
+                  "未实现": RED}
+        for name, status, desc in skills:
+            row = tk.Frame(box, bg=PANEL)
+            row.pack(fill="x", pady=3)
+            tk.Label(row, text=name, bg=PANEL, fg=TXT, font=FONT, anchor="w", width=26).pack(side="left", padx=12, pady=9)
+            tk.Label(row, text=status, bg=PANEL, fg=colors.get(status, DIM), font=FONT_S,
+                     anchor="w", width=14).pack(side="left")
+            tk.Label(row, text=desc, bg=PANEL, fg=DIM2, font=FONT_S, anchor="w").pack(side="left")
+
+    def _show_placeholder(self, key: str) -> None:
+        titles = {"plugin": ("插件", "插件市场与安装在当前版本未接入。"),
+                  "auto": ("自动化任务", "定时任务与后台自动化在当前版本未接入。"),
+                  "more": ("更多", "更多设置尚未实现。")}
+        title, desc = titles.get(key, (key, ""))
+        box = self._page_head(title, desc)
+        tk.Label(box, text="这一项在参考应用里是它自研的业务面板；本版本还没有对应实现。",
+                 bg=BG, fg=DIM, font=FONT).pack(anchor="w", pady=(4, 0))
 
     def _show_settings(self) -> None:
         self._clear()
