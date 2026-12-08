@@ -1,0 +1,28 @@
+# 运行产物
+runs/
+logs/
+dist/
+build/
+*.pyc
+__pycache__/
+.venv/
+
+# 本机路径与密钥（不入库）
+local_pylibs.json
+llm.json
+llm/
+staging/
+
+# 依赖
+node_modules/
+rs_agent_ui/node_modules/
+rs_agent_ui/package-lock.json
+
+# 打包
+release/
+*.spec.bak
+# 原始资料（体积大，保存在本地，不入代码库）
+*.zip
+*.pptx
+*.doc
+*.docx

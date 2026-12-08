@@ -1,0 +1,143 @@
+{
+  "name": "10kV 园区 A 馈线（演示算例）",
+  "base_kv": 10,
+  "buses": [
+    {
+      "id": "B0",
+      "kv": 10,
+      "name": "A变10kV母线"
+    },
+    {
+      "id": "B1",
+      "kv": 10,
+      "name": "1号环网柜"
+    },
+    {
+      "id": "B2",
+      "kv": 10,
+      "name": "2号环网柜"
+    },
+    {
+      "id": "B3",
+      "kv": 10,
+      "name": "3号环网柜（重要用户）"
+    },
+    {
+      "id": "B7",
+      "kv": 10,
+      "name": "C馈线末端"
+    },
+    {
+      "id": "B8",
+      "kv": 10,
+      "name": "B馈线环网柜"
+    },
+    {
+      "id": "B9",
+      "kv": 10,
+      "name": "B变10kV母线"
+    }
+  ],
+  "sources": [
+    {
+      "id": "SRC_A",
+      "bus": "B0",
+      "v_pu": 1,
+      "short_mva": 350,
+      "name": "A变主变"
+    },
+    {
+      "id": "SRC_B",
+      "bus": "B9",
+      "v_pu": 1,
+      "short_mva": 200,
+      "name": "B变主变"
+    }
+  ],
+  "lines": [
+    {
+      "id": "L01",
+      "from": "B0",
+      "to": "B1",
+      "r_ohm": 0.12,
+      "x_ohm": 0.16,
+      "ampacity_a": 400
+    },
+    {
+      "id": "L12",
+      "from": "B1",
+      "to": "B2",
+      "r_ohm": 0.15,
+      "x_ohm": 0.2,
+      "ampacity_a": 400
+    },
+    {
+      "id": "L23",
+      "from": "B2",
+      "to": "B3",
+      "r_ohm": 0.11,
+      "x_ohm": 0.14,
+      "ampacity_a": 300
+    },
+    {
+      "id": "L89",
+      "from": "B9",
+      "to": "B8",
+      "r_ohm": 0.1,
+      "x_ohm": 0.13,
+      "ampacity_a": 400
+    },
+    {
+      "id": "L78",
+      "from": "B7",
+      "to": "B8",
+      "r_ohm": 0.09,
+      "x_ohm": 0.12,
+      "ampacity_a": 250
+    }
+  ],
+  "ties": [
+    {
+      "id": "T1",
+      "from": "B3",
+      "to": "B8",
+      "r_ohm": 0.3,
+      "x_ohm": 0.36,
+      "ampacity_a": 300,
+      "name": "B馈线联络"
+    },
+    {
+      "id": "T2",
+      "from": "B3",
+      "to": "B7",
+      "r_ohm": 0.2,
+      "x_ohm": 0.26,
+      "ampacity_a": 60,
+      "name": "C馈线联络（小截面）"
+    }
+  ],
+  "loads": [
+    {
+      "id": "LD1",
+      "bus": "B1",
+      "p_kw": 1500,
+      "q_kvar": 450,
+      "name": "园区综合负荷"
+    },
+    {
+      "id": "LD2",
+      "bus": "B2",
+      "p_kw": 900,
+      "q_kvar": 270,
+      "name": "商业负荷"
+    },
+    {
+      "id": "LD3",
+      "bus": "B3",
+      "p_kw": 1800,
+      "q_kvar": 540,
+      "name": "重要用户",
+      "essential": true
+    }
+  ]
+}

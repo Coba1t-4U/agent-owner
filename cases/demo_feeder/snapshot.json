@@ -1,0 +1,12 @@
+{
+  "note": "故障后断面：L23 已由保护跳开，其余线路合位，联络常开",
+  "branches": {
+    "L01": true,
+    "L12": true,
+    "L23": false,
+    "L89": true,
+    "L78": true,
+    "T1": false,
+    "T2": false
+  }
+}
