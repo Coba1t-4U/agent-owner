@@ -26,3 +26,5 @@ release/
 *.pptx
 *.doc
 *.docx
+# 知识库索引（本地生成）
+knowledge/
