@@ -1,0 +1,12 @@
+{
+  "snapshot_id": "builtin-04-s1",
+  "observed_at": "2026-12-08T15:59:00+08:00",
+  "received_at": "2026-12-08T15:59:30+08:00",
+  "source_ref": "独立内置合成断面，供教学推演",
+  "quality": "verified",
+  "branches": {
+    "live": "CLOSED",
+    "fault": "OPEN",
+    "t_phase_a": "OPEN"
+  }
+}

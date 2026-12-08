@@ -1,97 +1,39 @@
-# 新型配电系统恢复智能体（rs_agent）
+# 新型配电系统恢复智能体
 
-配电网故障后的**联络转供**辅助分析工具：故障隔离门禁 → 联络候选搜索 → OpenDSS 三相校核
-→ 证据输出 → 本地大模型问答。以 **DeepSeek Harness（DSH）为底座**，专业计算全部在
-Python 侧，模型只负责组织语言、复述结果。
+面向配电网故障隔离后的离线转供推演。使用 HiGHS 对候选方案排序，由本机 OpenDSS 逐状态计算三相潮流。恢复任务表单、候选自动补选、馈线回放和证据查询共用同一套计算服务。
 
-> 本版为研究/辅助分析：**不提供现场控制接口**，输出的候选一律不是操作票。
-> 现场动作须经既有授权流程。
+## Windows 启动
 
-## 一、一分钟跑通
+准备仓库 `package.json` 所列版本的 Node.js 与 pnpm，以及 Python 3.12。在仓库根目录执行以下命令。
 
 ```powershell
-cd "C:\Users\Chen\Desktop\新型配电系统恢复智能体"
-$py = "$env:USERPROFILE\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe"
-
-& $py -m rs_agent analyze --case cases\demo_feeder --out runs\demo   # 分析
-& $py -m rs_agent desktop                                            # 桌面客户端
-& $py -m rs_agent.web --port 8793                                    # 浏览器界面
-& $py -m rs_agent llm-test                                           # 测试本地大模型
+pnpm install --frozen-lockfile
+py -3.12 -m venv var/restoration-engine
+.\var\restoration-engine\Scripts\python.exe -m pip install -r integrations/restore-agent/requirements.lock.txt
+powershell -NoProfile -ExecutionPolicy Bypass -File .\启动源码版.ps1
 ```
 
-演示算例的结果：2 个候选，`T1` 恢复 1800 kW（通过潮流与载流），`T2` 因载流 109.7 A >
-60 A 被否决；保护定值未提供，因此最优候选的结论是 **conditional（条件候选）**，不是
-"可执行"。
+启动器会初始化项目专用的会话与配置目录，并索引随仓库发布的公开导读。系统使用浏览器显示界面，也可通过本地 Electron 运行时打开桌面窗口。
 
-## 二、它做什么
+在对话输入框左下角点击当前模型，再点「模型」，可切换联网 DeepSeek Flash、DeepSeek Pro 或本地 Qwen2.5-3B。联网推理按账户或 API 配置连接 DeepSeek。本地推理需要按下列结构准备 llama.cpp 与模型文件。
 
-| 步骤 | 内容 | 门禁 |
-|---|---|---|
-| 断面 | 读模型、开关状态、故障与许可 | L0 数据/引用校验 |
-| 隔离 | 故障支路必须断开，且不能被其它路径反送 | **G1** |
-| 候选 | 枚举当前断开的联络，闭合后是否成环、是否恢复失电母线 | G4-radial |
-| 校核 | OpenDSS 三相潮流：母线电压、支路载流、损耗 | **G2** |
-| 保护 | 没有定值组/方向元件数据 → 明确 `not_evaluated` | G3 |
-| 操作 | 先断后合、闭合不得成环 | **G4** |
-| 证据 | `result.json` + `report.md` + 每个候选的 DSS 脚本 | — |
-
-**结论只有三档**：`reviewable`（适用校核全通过）/ `conditional`（有未判定项）/
-`rejected`（硬约束违反）。缺保护证据时永远不会给出 `reviewable`——这是设计选择，
-不是缺陷。
-
-## 三、本地大模型
-
-复用配网承载力智能体已部署的资产：
-
-```
-<llm>/engine/llama-server.exe
-<llm>/model/Qwen2.5-3B-Instruct-q4_k_m.gguf
+```text
+var/restoration-llm/
+  engine/llama-server.exe
+  model/Qwen2.5-3B-Instruct-q4_k_m.gguf
 ```
 
-查找顺序：exe 同级 `llm/` → 工程 `llm/`、`staging/llm/` →
-`%USERPROFILE%\Documents\deepseek-harness\default-workspace\hc_agent_project\staging\llm`。
-找到即按需拉起（端口 8391 起），找不到返回 `None`，问答自动退回规则模板并标注来源。
+也可设置 `RESTORE_LOCAL_LLM_ROOT` 指向相同结构的既有运行环境。模型权重及机器专用运行数据单独安装。
 
-实测（本机）：
+## 恢复分析
 
-```
-问：哪个候选能恢复最多重要负荷？另一个为什么被否决？
-答：候选 C1 可以恢复 1800 kW 的重要负荷，而候选 C2 被否决的原因是联络 T2 的
-    最大相电流 109.7 A 超过了限额 60.0 A。
-```
+- 右下角「选择网络模型」提供 21 个内置恢复算例。
+- 从「任务与结果」进入「恢复业务流程与预检」，选定网络并编辑恢复任务。归档结果附逐状态、分相电气证据及馈线回放。
+- 「库 → 数据库 → OpenDSS 模型」支持导入原生 DSS 入口及同目录依赖，并复算 IEEE 13 和 IEEE 123 基准潮流。
+- 「内置21 千节点馈线恢复」包含 1,201 个模型母线，验收的转供断面包含 1,200 个带电母线与 3,600 个相节点。
 
-## 四、目录
+领域代码、内置模型和配置位于 `integrations/restore-agent`。恢复计算使用本机引擎，输出供研究推演和专业复核。
 
-```
-rs_agent/            领域代码（model/topology/candidates/opendss_engine/checks/pipeline/llm_local/qa）
-rs_agent/desktop.py  Tk 桌面客户端
-rs_agent/web.py      FastAPI + 单页界面
-rs_agent/bridge.py   DSH 插件用的单行 JSON 桥
-integrations/        DSH 插件（tool-restore-agent）与 patch
-cases/demo_feeder/   演示算例（10kV，3 区段 + 2 联络）
-tests/               核心不变量测试（stdlib unittest）
-docs/                架构、接入、发布说明
-packaging/           PyInstaller / Inno Setup 脚本
-```
+## 许可
 
-## 五、与设计文档的对应
-
-对应《新型配电系统恢复智能体设计文档 V1.2》：
-
-- §3 数据契约 → `rs_agent/model.py`（case/snapshot/fault/rules 四件套）
-- §5 转供优化 → 本期用**枚举 + 校核**，MILP（Pyomo+HiGHS）列为后续，不在本版
-- §6 三相校核 → `rs_agent/opendss_engine.py`
-- §10 分层门禁 → `rs_agent/checks.py`（G1–G4）
-
-**本版明确不做**：MILP 优化、保护定值校核、短路计算、动态/同期、多时段与储能、
-移动资源调度、现场控制接口。
-
-## 六、测试
-
-```powershell
-& $py -m unittest discover -s tests -v
-```
-
-## 七、许可
-
-内部研究使用。
+DeepSeek Harness 底座沿用仓库的 MIT 许可。OpenDSS 公共样例包含各自的来源和许可文件。

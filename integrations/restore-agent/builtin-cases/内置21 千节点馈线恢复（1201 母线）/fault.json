@@ -1,0 +1,16 @@
+{
+  "fault_id": "stress-1201-fault",
+  "branch": "fault",
+  "must_open": [
+    "fault",
+    "isolate_downstream"
+  ],
+  "forbidden_buses": [
+    "f"
+  ],
+  "confirmed": true,
+  "isolation_confirmed": true,
+  "grounding_confirmed": true,
+  "permission_ref": "合成离线演练",
+  "permission_valid_until": "2026-12-08T19:15:00+08:00"
+}

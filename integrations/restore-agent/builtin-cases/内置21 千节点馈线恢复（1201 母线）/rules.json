@@ -1,0 +1,13 @@
+{
+  "policy_id": "stress-1201-policy",
+  "source_ref": "合成压力测试规则",
+  "max_snapshot_age_s": 300,
+  "v_min_pu": 0.95,
+  "v_max_pu": 1.05,
+  "allowed_ties": [
+    "t_high_r",
+    "t_healthy"
+  ],
+  "wait_seconds": 20,
+  "shared_limits": []
+}

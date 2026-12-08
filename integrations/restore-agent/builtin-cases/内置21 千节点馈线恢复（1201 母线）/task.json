@@ -1,0 +1,20 @@
+{
+  "schema_version": "restore-task/1.0",
+  "project_id": "stress-1201",
+  "snapshot_id": "stress-1201-s1",
+  "mode": "post_fault_transfer",
+  "policy_id": "stress-1201-policy",
+  "scope_ids": [
+    "stress-1201"
+  ],
+  "horizon": {
+    "start": "2026-12-08T18:00:00+08:00",
+    "end": "2026-12-08T19:00:00+08:00"
+  },
+  "budgets": {
+    "solve_time_s": 30,
+    "max_candidates": 1
+  },
+  "target_load_ids": [],
+  "required_checks": []
+}

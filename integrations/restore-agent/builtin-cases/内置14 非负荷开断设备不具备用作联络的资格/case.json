@@ -1,0 +1,160 @@
+{
+  "name": "内置14 非负荷开断设备不具备用作联络的资格",
+  "base_kv_ll": 10.0,
+  "scope_ids": [
+    "builtin-14"
+  ],
+  "buses": [
+    {
+      "id": "S",
+      "phases": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "A",
+      "phases": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "F",
+      "phases": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "D",
+      "phases": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "live",
+      "from": "S",
+      "to": "A",
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "r_ohm": 0.24,
+      "x_ohm": 0.36,
+      "mutual_r_ohm": 0.02,
+      "mutual_x_ohm": 0.03,
+      "ampacity_a": 220
+    },
+    {
+      "id": "fault",
+      "from": "A",
+      "to": "F",
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "r_ohm": 0.24,
+      "x_ohm": 0.36,
+      "mutual_r_ohm": 0.02,
+      "mutual_x_ohm": 0.03,
+      "ampacity_a": 220
+    }
+  ],
+  "ties": [
+    {
+      "id": "t_disconnector",
+      "from": "A",
+      "to": "D",
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "r_ohm": 0.24,
+      "x_ohm": 0.36,
+      "mutual_r_ohm": 0.02,
+      "mutual_x_ohm": 0.03,
+      "ampacity_a": 220,
+      "operable": true,
+      "switch_type": "non_load_break",
+      "close_seconds": 7
+    },
+    {
+      "id": "t_switch",
+      "from": "S",
+      "to": "D",
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "r_ohm": 0.24,
+      "x_ohm": 0.36,
+      "mutual_r_ohm": 0.02,
+      "mutual_x_ohm": 0.03,
+      "ampacity_a": 220,
+      "operable": true,
+      "switch_type": "load_break_switch",
+      "close_seconds": 24
+    }
+  ],
+  "loads": [
+    {
+      "id": "live_base",
+      "bus": "A",
+      "p_kw": 95,
+      "q_kvar": 25,
+      "essential": false,
+      "clpu_factor": 1,
+      "phases": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "target",
+      "bus": "D",
+      "p_kw": 590,
+      "q_kvar": 145,
+      "essential": false,
+      "clpu_factor": 1,
+      "phases": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "grid_s",
+      "bus": "S",
+      "p_limit_kw": 2600,
+      "q_limit_kvar": 2400,
+      "available_kva": 3000,
+      "reserve_kva": 100,
+      "voltage_pu": 1,
+      "r1_ohm": 0.07,
+      "x1_ohm": 0.2,
+      "r0_ohm": 0.11,
+      "x0_ohm": 0.3,
+      "available": true,
+      "phases": [
+        1,
+        2,
+        3
+      ]
+    }
+  ]
+}

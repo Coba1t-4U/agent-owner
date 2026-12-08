@@ -1,0 +1,10 @@
+{
+  "title": "千节点原生转供断面（1200 带电母线）",
+  "entry": "Transfer-1201.dss",
+  "files": [
+    "Master.dss",
+    "Transfer-1201.dss"
+  ],
+  "model_id": "274c46ffc575cbc00f34a184",
+  "source_url": ""
+}

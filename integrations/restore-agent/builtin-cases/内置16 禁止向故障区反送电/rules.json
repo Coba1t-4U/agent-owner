@@ -1,0 +1,13 @@
+{
+  "policy_id": "builtin-16-p1",
+  "source_ref": "内置算例采用的教学限值",
+  "max_snapshot_age_s": 300,
+  "v_min_pu": 0.95,
+  "v_max_pu": 1.05,
+  "allowed_ties": [
+    "t_to_fault",
+    "t_safe"
+  ],
+  "wait_seconds": 30,
+  "shared_limits": []
+}

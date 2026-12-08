@@ -1,8 +1,0 @@
-{
-  "branch": "L23",
-  "status": "confirmed",
-  "description": "B2—B3 段电缆永久故障，两侧开关已跳开",
-  "must_open": [
-    "L23"
-  ]
-}

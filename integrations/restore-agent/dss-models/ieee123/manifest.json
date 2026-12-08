@@ -1,0 +1,13 @@
+{
+  "title": "IEEE 123 节点官方馈线",
+  "entry": "Benchmark.dss",
+  "files": [
+    "Benchmark.dss",
+    "IEEE123Loads.DSS",
+    "IEEE123Master.dss",
+    "IEEE123Regulators.DSS",
+    "IEEELineCodes.DSS"
+  ],
+  "model_id": "255dc40ca33fbc0001cdd724",
+  "source_url": "https://github.com/dss-extensions/electricdss-tst/tree/2f65ebd3ea21546102fc96345fc0cee7bcf33537/Version8/Distrib/IEEETestCases/123Bus"
+}

@@ -1,0 +1,227 @@
+{
+  "name": "内置09 多电源共享供电上限",
+  "base_kv_ll": 10.0,
+  "scope_ids": [
+    "builtin-09"
+  ],
+  "buses": [
+    {
+      "id": "S",
+      "phases": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "A",
+      "phases": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "F",
+      "phases": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "D",
+      "phases": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "U",
+      "phases": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "B",
+      "phases": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "live",
+      "from": "S",
+      "to": "A",
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "r_ohm": 0.24,
+      "x_ohm": 0.36,
+      "mutual_r_ohm": 0.02,
+      "mutual_x_ohm": 0.03,
+      "ampacity_a": 220
+    },
+    {
+      "id": "fault",
+      "from": "A",
+      "to": "F",
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "r_ohm": 0.24,
+      "x_ohm": 0.36,
+      "mutual_r_ohm": 0.02,
+      "mutual_x_ohm": 0.03,
+      "ampacity_a": 220
+    }
+  ],
+  "ties": [
+    {
+      "id": "t_shared",
+      "from": "A",
+      "to": "D",
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "r_ohm": 0.24,
+      "x_ohm": 0.36,
+      "mutual_r_ohm": 0.02,
+      "mutual_x_ohm": 0.03,
+      "ampacity_a": 220,
+      "operable": true,
+      "switch_type": "load_break_switch",
+      "close_seconds": 12
+    },
+    {
+      "id": "t_other",
+      "from": "B",
+      "to": "D",
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "r_ohm": 0.24,
+      "x_ohm": 0.36,
+      "mutual_r_ohm": 0.02,
+      "mutual_x_ohm": 0.03,
+      "ampacity_a": 220,
+      "operable": true,
+      "switch_type": "load_break_switch",
+      "close_seconds": 12
+    }
+  ],
+  "loads": [
+    {
+      "id": "live_base",
+      "bus": "A",
+      "p_kw": 95,
+      "q_kvar": 25,
+      "essential": false,
+      "clpu_factor": 1,
+      "phases": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "existing_u",
+      "bus": "U",
+      "p_kw": 350,
+      "q_kvar": 80,
+      "essential": false,
+      "clpu_factor": 1,
+      "phases": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "target",
+      "bus": "D",
+      "p_kw": 420,
+      "q_kvar": 110,
+      "essential": false,
+      "clpu_factor": 1,
+      "phases": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "grid_s",
+      "bus": "S",
+      "p_limit_kw": 2600,
+      "q_limit_kvar": 2400,
+      "available_kva": 3000,
+      "reserve_kva": 100,
+      "voltage_pu": 1,
+      "r1_ohm": 0.07,
+      "x1_ohm": 0.2,
+      "r0_ohm": 0.11,
+      "x0_ohm": 0.3,
+      "available": true,
+      "phases": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "grid_a",
+      "bus": "U",
+      "p_limit_kw": 2600,
+      "q_limit_kvar": 2400,
+      "available_kva": 3000,
+      "reserve_kva": 100,
+      "voltage_pu": 1,
+      "r1_ohm": 0.07,
+      "x1_ohm": 0.2,
+      "r0_ohm": 0.11,
+      "x0_ohm": 0.3,
+      "available": true,
+      "phases": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "grid_b",
+      "bus": "B",
+      "p_limit_kw": 2600,
+      "q_limit_kvar": 2400,
+      "available_kva": 3000,
+      "reserve_kva": 100,
+      "voltage_pu": 1,
+      "r1_ohm": 0.07,
+      "x1_ohm": 0.2,
+      "r0_ohm": 0.11,
+      "x0_ohm": 0.3,
+      "available": true,
+      "phases": [
+        1,
+        2,
+        3
+      ]
+    }
+  ]
+}

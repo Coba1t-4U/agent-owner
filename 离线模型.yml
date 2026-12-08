@@ -1,0 +1,6 @@
+# 已启动的旧版窗口沿用本地模型为默认项。
+- id: agent-default-model
+  name: '@deepseek-ai/dsh-agent-default-model'
+  config:
+    provider: local-qwen
+    model: Qwen2.5-3B-Instruct-q4_k_m.gguf

@@ -1,8 +1,0 @@
-{
-  "v_min_pu": 0.93,
-  "v_max_pu": 1.07,
-  "ampacity_factor": 1,
-  "max_candidates": 12,
-  "allow_multi_source": false,
-  "note": "保护定值组未提供，G3 将返回 not_evaluated，候选最高只能到 conditional"
-}

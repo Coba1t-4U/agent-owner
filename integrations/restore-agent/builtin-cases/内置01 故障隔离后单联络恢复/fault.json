@@ -1,0 +1,15 @@
+{
+  "fault_id": "builtin-01-f",
+  "branch": "fault",
+  "confirmed": true,
+  "isolation_confirmed": true,
+  "grounding_confirmed": true,
+  "must_open": [
+    "fault"
+  ],
+  "forbidden_buses": [
+    "F"
+  ],
+  "permission_ref": "教学场景假定证据",
+  "permission_valid_until": "2026-12-08T17:15:00+08:00"
+}

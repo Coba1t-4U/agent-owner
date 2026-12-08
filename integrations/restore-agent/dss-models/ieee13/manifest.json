@@ -1,0 +1,11 @@
+{
+  "title": "IEEE 13 节点官方馈线",
+  "entry": "IEEE13Nodeckt.dss",
+  "files": [
+    "Benchmark.dss",
+    "IEEE13Nodeckt.dss",
+    "IEEELineCodes.DSS"
+  ],
+  "model_id": "64bacd0f0238478e0937188a",
+  "source_url": "https://github.com/dss-extensions/electricdss-tst/tree/2f65ebd3ea21546102fc96345fc0cee7bcf33537/Version8/Distrib/IEEETestCases/13Bus"
+}

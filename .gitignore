@@ -1,30 +1,61 @@
-# 运行产物
-runs/
-logs/
-dist/
-build/
-*.pyc
-__pycache__/
-.venv/
-
-# 本机路径与密钥（不入库）
-local_pylibs.json
-llm.json
-llm/
-staging/
-
-# 依赖
+CLAUDE.local.md
+.env
+apps/desktop/.env.windows
+apps/desktop/.env.macos
+apps/desktop/*.p12
 node_modules/
-rs_agent_ui/node_modules/
-rs_agent_ui/package-lock.json
+lib/
+*.tsbuildinfo
+pnpm-debug.log
+.pnpm-store/
+.cache/
+examples/*/*.jsonl
+.storages/
+.sessions/
+examples/*/.sessions/
+coverage/
+.coverage-times.json
+.doc-typecheck-*/
+.node-next-types-*/
+.oxlint-contract-*/
+.oxlintrc.contract-*.json
+oxlint-contract-*.ts
+.humanize/
+tmp/
+.claude/commands/
+.claude/launch.json
+.claude/settings.json
+.vscode/
+.DS_Store
+.idea
+mise.toml
+dist-exe/
+/dist/
+integrations/market-power/build/
+integrations/market-power/runtime/
+apps/desktop/.desktop-build/
+python/sdk-runtime/src/deepseek_harness_runtime/runtime/
+python/**/__pycache__/
+python/**/.pytest_cache/
+packages/**/__pycache__/
+apps/web/dist/
+.artifacts/
+.dsh-build/
+.playwright-mcp/
+.orig
+.worktrees/
+worktrees/
+.agents/worktrees/
+.typert-*/
+native/system/test/bin/
 
-# 打包
-release/
-*.spec.bak
-# 原始资料（体积大，保存在本地，不入代码库）
-*.zip
-*.pptx
-*.doc
-*.docx
-# 知识库索引（本地生成）
-knowledge/
+# Restoration installations and local data
+/var/
+*.gguf
+*.sqlite
+*.sqlite-*
+/知识库/原文/
+/资料/
+/参考/
+/integrations/restore-agent/cases/
+/integrations/restore-agent/desktop-case-library.json

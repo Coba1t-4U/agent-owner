@@ -1,0 +1,16 @@
+! Synthetic distribution restoration test snapshot.
+Clear
+New circuit.base bus1=S.1.2.3 basekv=10 pu=1 phases=3 r1=0.07 x1=0.2 r0=0.11 x0=0.3
+New vsource.grid_a bus1=U.1.2.3 basekv=10 pu=1 phases=3 r1=0.07 x1=0.2 r0=0.11 x0=0.3
+New vsource.grid_b bus1=B.1.2.3 basekv=10 pu=1 phases=3 r1=0.07 x1=0.2 r0=0.11 x0=0.3
+New line.live bus1=S.1.2.3 bus2=A.1.2.3 phases=3 length=1 units=none rmatrix=[0.24 | 0.02 0.24 | 0.02 0.02 0.24] xmatrix=[0.36 | 0.03 0.36 | 0.03 0.03 0.36] cmatrix=[0 | 0 0 | 0 0 0] normamps=220
+New load.live_base_p1 bus1=A.1.0 phases=1 conn=wye kv=5.7735026919 kw=31.6666666667 kvar=8.33333333333 model=1
+New load.live_base_p2 bus1=A.2.0 phases=1 conn=wye kv=5.7735026919 kw=31.6666666667 kvar=8.33333333333 model=1
+New load.live_base_p3 bus1=A.3.0 phases=1 conn=wye kv=5.7735026919 kw=31.6666666667 kvar=8.33333333333 model=1
+New load.existing_u_p1 bus1=U.1.0 phases=1 conn=wye kv=5.7735026919 kw=116.666666667 kvar=26.6666666667 model=1
+New load.existing_u_p2 bus1=U.2.0 phases=1 conn=wye kv=5.7735026919 kw=116.666666667 kvar=26.6666666667 model=1
+New load.existing_u_p3 bus1=U.3.0 phases=1 conn=wye kv=5.7735026919 kw=116.666666667 kvar=26.6666666667 model=1
+Set VoltageBases=[10]
+CalcVoltageBases
+Set ControlMode=Off
+Solve

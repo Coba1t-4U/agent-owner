@@ -1,0 +1,1478 @@
+{
+  "文献/配电恢复业务/B01-现代配电系统分析（第2版）.md": {
+    "title": "现代配电系统分析（第2版）",
+    "category": "书籍",
+    "citation": "王守相、王成山，高等教育出版社，2014年8月。ISBN 978-7-04-040700-6。",
+    "source_url": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=59cea46cba9eb884cf81df0a",
+    "stages": "拓扑、潮流、故障转供。",
+    "id": "B01",
+    "format": "书目与章节导读"
+  },
+  "文献/配电恢复业务/B02-配电网自动化系统（第2版）.md": {
+    "title": "配电网自动化系统（第2版）",
+    "category": "书籍",
+    "citation": "许克明、熊炜，重庆大学出版社。ISBN 978-7-5624-4147-2；出版社页面列示印次 2-14。",
+    "source_url": "https://www.cqup.com.cn/index.php?a=show&catid=40&id=8953&m=content",
+    "stages": "馈线自动化、数据采集。",
+    "id": "B02",
+    "format": "书目与章节导读"
+  },
+  "文献/配电恢复业务/B03-Distribution System Modeling and Analysis（第4版）.md": {
+    "title": "Distribution System Modeling and Analysis（第4版）",
+    "category": "书籍",
+    "citation": "William H. Kersting，CRC Press。印刷本 ISBN 978-1-4987-7213-6；电子本 ISBN 978-1-4987-7214-3。",
+    "source_url": "https://www.routledge.com/Distribution-System-Modeling-and-Analysis/Kersting/p/book/9781315120782",
+    "stages": "三相建模、线电压和相电压。",
+    "id": "B03",
+    "format": "书目与章节导读"
+  },
+  "文献/配电恢复业务/B04-Distribution System Analysis and Automation.md": {
+    "title": "Distribution System Analysis and Automation",
+    "category": "书籍",
+    "citation": "Juan M. Gers，The Institution of Engineering and Technology，2013。ISBN 978-1-84919-659-8。",
+    "source_url": "https://shop.theiet.org/distrib-sys-analysis-auto",
+    "stages": "恢复、保护、配电自动化。",
+    "id": "B04",
+    "format": "书目与章节导读"
+  },
+  "文献/配电恢复业务/H01-EPRI OpenDSS Documentation.md": {
+    "title": "EPRI OpenDSS Documentation",
+    "category": "技术手册",
+    "citation": "Electric Power Research Institute，OpenDSS 在线文档。",
+    "source_url": "https://opendss.epri.com/opendss_documentation.html",
+    "stages": "多相潮流、建模、结果核查。",
+    "id": "H01",
+    "format": "中文导读"
+  },
+  "文献/配电恢复业务/H02-OpenDSSDirect.py 引擎与 Python 接口.md": {
+    "title": "OpenDSSDirect.py 引擎与 Python 接口",
+    "category": "技术手册",
+    "citation": "DSS-Extensions，OpenDSSDirect.py 项目文档。",
+    "source_url": "https://dss-extensions.org/OpenDSSDirect.py/",
+    "stages": "逐状态仿真、引擎证据。",
+    "id": "H02",
+    "format": "中文导读"
+  },
+  "文献/配电恢复业务/L01-配电网供电恢复方法综述.md": {
+    "title": "配电网供电恢复方法综述",
+    "category": "文献",
+    "citation": "Feifan Shen、Qiwei Wu、Yusheng Xue，Journal of Modern Power Systems and Clean Energy，8(1)，2020，1–14。DOI 10.35833/MPCE.2018.000782。",
+    "source_url": "https://orbit.dtu.dk/en/publications/review-of-service-restoration-for-distribution-networks/",
+    "stages": "故障隔离、候选生成。",
+    "id": "L01",
+    "format": "中文导读"
+  },
+  "文献/配电恢复业务/L02-不平衡配电网与微网的顺序供电恢复.md": {
+    "title": "不平衡配电网与微网的顺序供电恢复",
+    "category": "文献",
+    "citation": "B. Chen、C. Chen、J. Wang、K. L. Butler-Purry，IEEE Transactions on Power Systems，33(2)，2018，1507–1520。DOI 10.1109/TPWRS.2017.2720122。",
+    "source_url": "https://ieeexplore.ieee.org/document/7971935/",
+    "stages": "动作编译、逐状态检查。",
+    "id": "L02",
+    "format": "中文导读"
+  },
+  "文献/配电恢复业务/L03-配电系统两阶段供电恢复与冷负荷启动.md": {
+    "title": "配电系统两阶段供电恢复与冷负荷启动",
+    "category": "文献",
+    "citation": "Shiva Poudel、Anamika Dubey，IET Smart Grid，4(5)，2021，500–521。DOI 10.1049/stg2.12021。",
+    "source_url": "https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/stg2.12021",
+    "stages": "候选选择、动作校核。",
+    "id": "L03",
+    "format": "中文导读"
+  },
+  "文献/配电恢复业务/L04-现代配电网故障检测、隔离与恢复综述.md": {
+    "title": "现代配电网故障检测、隔离与恢复综述",
+    "category": "文献",
+    "citation": "Ishan Srivastava、Sunil Bhat、B. V. Surya Vardhan、Neeraj Dhanraj Bokde，Energies，15(19)，2022，7264。DOI 10.3390/en15197264。",
+    "source_url": "https://www.mdpi.com/1996-1073/15/19/7264",
+    "stages": "故障定位、隔离、恢复。",
+    "id": "L04",
+    "format": "中文导读"
+  },
+  "文献/配电恢复业务/L05-三相不平衡配电潮流模型与 OpenDSS 对照.md": {
+    "title": "三相不平衡配电潮流模型与 OpenDSS 对照",
+    "category": "文献",
+    "citation": "David M. Fobes、Sander Claeys、Frederik Geth、Carleton Coffrin，PowerModelsDistribution.jl，arXiv:2004.10081。",
+    "source_url": "https://arxiv.org/abs/2004.10081",
+    "stages": "三相潮流、模型比对。",
+    "id": "L05",
+    "format": "中文导读"
+  },
+  "文献/配电恢复业务/L06-多电源协调恢复与重要负荷优先.md": {
+    "title": "多电源协调恢复与重要负荷优先",
+    "category": "文献",
+    "citation": "Ying Wang 等，Coordinating Multiple Sources for Service Restoration to Enhance Resilience of Distribution Systems，arXiv:1810.06907。",
+    "source_url": "https://arxiv.org/abs/1810.06907",
+    "stages": "共享容量、重要负荷。",
+    "id": "L06",
+    "format": "中文导读"
+  },
+  "文献/配电恢复业务/L07-计及配电网自动化分区的城市配电网供电可靠性评估方法.md": {
+    "title": "计及配电网自动化分区的城市配电网供电可靠性评估方法",
+    "category": "文献",
+    "citation": "舒舟等，南方能源建设，2023年第6期。DOI 10.16516/j.gedi.issn2095-8676.2023.06.011；公开版本 CC BY-NC 4.0。",
+    "source_url": "https://www.energychina.press/cn/article/pdf/preview/10.16516/j.gedi.issn2095-8676.2023.06.011.pdf",
+    "stages": "区段划分、恢复时间。",
+    "id": "L07",
+    "format": "中文导读"
+  },
+  "文献/配电恢复业务/L08-配网故障自动定位、隔离与供电恢复功能的实现.md": {
+    "title": "配网故障自动定位、隔离与供电恢复功能的实现",
+    "category": "文献",
+    "citation": "李欣唐、孟昭勇、白树忠等，电力系统保护与控制，2000，28(9)：37–39。",
+    "source_url": "https://dlbh.alljournals.cn/dlbh/article/abstract/20000911",
+    "stages": "调度断面、故障识别。",
+    "id": "L08",
+    "format": "中文导读"
+  },
+  "文献/配电恢复业务/S01-GB-T 45418-2025 配电网通用技术导则.md": {
+    "title": "GB/T 45418-2025 配电网通用技术导则",
+    "category": "标准",
+    "citation": "国家市场监督管理总局、国家标准化管理委员会，2025-02-28 发布，2025-06-01 实施。官方平台标记现行。",
+    "source_url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=117A8CADC0EA2352A638728F783A2306",
+    "stages": "运行技术、标准适用性。",
+    "id": "S01",
+    "format": "中文导读"
+  },
+  "文献/配电恢复专题扩充/P01-基于分布式处理的主动配电网故障定位、隔离和恢复.md": {
+    "title": "基于分布式处理的主动配电网故障定位、隔离和恢复",
+    "category": "文献",
+    "citation": "Jiaming WENG, Dong LIU, Ning LUO, Xueyong TANG. Journal of Modern Power Systems and Clean Energy, 2015, 3(4), 494-503. DOI 10.1007/s40565-015-0166-3.",
+    "source_url": "https://doi.org/10.1007/s40565-015-0166-3",
+    "stages": "断面与拓扑；故障定位与隔离",
+    "id": "P01",
+    "format": "中文导读",
+    "doi": "10.1007/s40565-015-0166-3",
+    "original_title": "Distributed processing based fault location, isolation, and service restoration method for active distribution network",
+    "authors": [
+      "Jiaming WENG",
+      "Dong LIU",
+      "Ning LUO",
+      "Xueyong TANG"
+    ],
+    "venue": "Journal of Modern Power Systems and Clean Energy",
+    "year": 2015,
+    "open_access_url": "https://link.springer.com/content/pdf/10.1007%2Fs40565-015-0166-3.pdf"
+  },
+  "文献/配电恢复专题扩充/P02-面向停电管理的智能故障指示器.md": {
+    "title": "面向停电管理的智能故障指示器",
+    "category": "文献",
+    "citation": "Yazhou Jiang, Yu Xia. 2018 IEEE/PES Transmission and Distribution Conference and Exposition (T&D), 2018, 1-9. DOI 10.1109/tdc.2018.8440284.",
+    "source_url": "https://doi.org/10.1109/tdc.2018.8440284",
+    "stages": "断面与拓扑；故障定位与隔离",
+    "id": "P02",
+    "format": "中文导读",
+    "doi": "10.1109/tdc.2018.8440284",
+    "original_title": "Smart fault indicators for advanced outage management of distribution systems",
+    "authors": [
+      "Yazhou Jiang",
+      "Yu Xia"
+    ],
+    "venue": "2018 IEEE/PES Transmission and Distribution Conference and Exposition (T&D)",
+    "year": 2018
+  },
+  "文献/配电恢复专题扩充/P03-基于智能电表的城市配电网线路停运快速辨识.md": {
+    "title": "基于智能电表的城市配电网线路停运快速辨识",
+    "category": "文献",
+    "citation": "Yizheng Liao, Yang Weng, Chin‐Woo Tan, Ram Rajagopal. CSEE Journal of Power and Energy Systems, 2021. DOI 10.17775/cseejpes.2020.04640.",
+    "source_url": "https://doi.org/10.17775/cseejpes.2020.04640",
+    "stages": "断面与拓扑；故障定位与隔离",
+    "id": "P03",
+    "format": "中文导读",
+    "doi": "10.17775/cseejpes.2020.04640",
+    "original_title": "Quick line outage identification in urban distribution grids via smart meters",
+    "authors": [
+      "Yizheng Liao",
+      "Yang Weng",
+      "Chin‐Woo Tan",
+      "Ram Rajagopal"
+    ],
+    "venue": "CSEE Journal of Power and Energy Systems",
+    "year": 2021,
+    "open_access_url": "https://ieeexplore.ieee.org/ielx7/7054730/9840344/09606947.pdf"
+  },
+  "文献/配电恢复专题扩充/P04-融合智能电表信息的配电网停电管理.md": {
+    "title": "融合智能电表信息的配电网停电管理",
+    "category": "文献",
+    "citation": "Yazhou Jiang, Chen-Ching Liu, Michael Diedesch, Erik Lee et al.. IEEE Transactions on Power Systems, 2016, 31(5), 4144-4154. DOI 10.1109/tpwrs.2015.2503341.",
+    "source_url": "https://doi.org/10.1109/tpwrs.2015.2503341",
+    "stages": "断面与拓扑；故障定位与隔离",
+    "id": "P04",
+    "format": "中文导读",
+    "doi": "10.1109/tpwrs.2015.2503341",
+    "original_title": "Outage Management of Distribution Systems Incorporating Information From Smart Meters",
+    "authors": [
+      "Yazhou Jiang",
+      "Chen-Ching Liu",
+      "Michael Diedesch",
+      "Erik Lee",
+      "Anurag K. Srivastava"
+    ],
+    "venue": "IEEE Transactions on Power Systems",
+    "year": 2016
+  },
+  "文献/配电恢复专题扩充/P05-应用故障定位、隔离与恢复实现配网自愈.md": {
+    "title": "应用故障定位、隔离与恢复实现配网自愈",
+    "category": "文献",
+    "citation": "Richard Guo, Chris Qu, Vidya Vankayala, Eugene Crozier et al.. 2016 IEEE Canadian Conference on Electrical and Computer Engineering (CCECE), 2016, 1-4. DOI 10.1109/ccece.2016.7726671.",
+    "source_url": "https://doi.org/10.1109/ccece.2016.7726671",
+    "stages": "断面与拓扑；故障定位与隔离",
+    "id": "P05",
+    "format": "中文导读",
+    "doi": "10.1109/ccece.2016.7726671",
+    "original_title": "Implementing self-healing distribution systems via fault location, isolation and service restoration",
+    "authors": [
+      "Richard Guo",
+      "Chris Qu",
+      "Vidya Vankayala",
+      "Eugene Crozier",
+      "Stephen Allen",
+      "Kunle Adeleye"
+    ],
+    "venue": "2016 IEEE Canadian Conference on Electrical and Computer Engineering (CCECE)",
+    "year": 2016
+  },
+  "文献/配电恢复专题扩充/P06-主动配电网分布式 FLISR 的局部拓扑形式化验证.md": {
+    "title": "主动配电网分布式 FLISR 的局部拓扑形式化验证",
+    "category": "文献",
+    "citation": "Jiaming Weng, Dong Liu, Yingxu Liu. IET Cyber-Physical Systems: Theory & Applications, 2021, 6(3), 116-124. DOI 10.1049/cps2.12005.",
+    "source_url": "https://doi.org/10.1049/cps2.12005",
+    "stages": "断面与拓扑；故障定位与隔离",
+    "id": "P06",
+    "format": "中文导读",
+    "doi": "10.1049/cps2.12005",
+    "original_title": "Formal specification and verification of fault location, isolation and service restoration of local topology model based on distributed processing for active distribution network",
+    "authors": [
+      "Jiaming Weng",
+      "Dong Liu",
+      "Yingxu Liu"
+    ],
+    "venue": "IET Cyber-Physical Systems: Theory & Applications",
+    "year": 2021,
+    "open_access_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1049/cps2.12005"
+  },
+  "文献/配电恢复专题扩充/P07-面向 ADMS 的数据驱动配网故障定位.md": {
+    "title": "面向 ADMS 的数据驱动配网故障定位",
+    "category": "文献",
+    "citation": "Md Shakawat Hossan, Badrul Chowdhury. IEEE Transactions on Smart Grid, 2019, 10(5), 5386-5396. DOI 10.1109/tsg.2018.2881195.",
+    "source_url": "https://doi.org/10.1109/tsg.2018.2881195",
+    "stages": "断面与拓扑；故障定位与隔离",
+    "id": "P07",
+    "format": "中文导读",
+    "doi": "10.1109/tsg.2018.2881195",
+    "original_title": "Data-Driven Fault Location Scheme for Advanced Distribution Management Systems",
+    "authors": [
+      "Md Shakawat Hossan",
+      "Badrul Chowdhury"
+    ],
+    "venue": "IEEE Transactions on Smart Grid",
+    "year": 2019
+  },
+  "文献/配电恢复专题扩充/P08-基于智能电表数据方差的配网拓扑识别.md": {
+    "title": "基于智能电表数据方差的配网拓扑识别",
+    "category": "文献",
+    "citation": "Ruben Leenknecht, Hélène Ponsaerts, Mohamed Numair, Dirk Van Hertem. 2025 IEEE PES Innovative Smart Grid Technologies Conference Europe (ISGT Europe), 2025, 1-5. DOI 10.1109/isgteurope64741.2025.11305291.",
+    "source_url": "https://doi.org/10.1109/isgteurope64741.2025.11305291",
+    "stages": "断面与拓扑；故障定位与隔离",
+    "id": "P08",
+    "format": "中文导读",
+    "doi": "10.1109/isgteurope64741.2025.11305291",
+    "original_title": "Distribution Network Topology Identification via Variance Analysis of Smart Meter Data",
+    "authors": [
+      "Ruben Leenknecht",
+      "Hélène Ponsaerts",
+      "Mohamed Numair",
+      "Dirk Van Hertem"
+    ],
+    "venue": "2025 IEEE PES Innovative Smart Grid Technologies Conference Europe (ISGT Europe)",
+    "year": 2025,
+    "open_access_url": "https://lirias.kuleuven.be/retrieve/63c0a4cd-4aca-43fc-bc7b-9eb7187c6332"
+  },
+  "文献/配电恢复专题扩充/P09-配电恢复与重构中的辐射性约束.md": {
+    "title": "配电恢复与重构中的辐射性约束",
+    "category": "文献",
+    "citation": "Ying Wang, Yin Xu, Jiaxu Li, Jinghan He et al.. IEEE Transactions on Power Systems, 2020, 35(4), 3294-3296. DOI 10.1109/tpwrs.2020.2991356.",
+    "source_url": "https://doi.org/10.1109/tpwrs.2020.2991356",
+    "stages": "候选比选；网络拓扑与转供",
+    "id": "P09",
+    "format": "中文导读",
+    "doi": "10.1109/tpwrs.2020.2991356",
+    "original_title": "On the Radiality Constraints for Distribution System Restoration and Reconfiguration Problems",
+    "authors": [
+      "Ying Wang",
+      "Yin Xu",
+      "Jiaxu Li",
+      "Jinghan He",
+      "Xiaojun Wang"
+    ],
+    "venue": "IEEE Transactions on Power Systems",
+    "year": 2020,
+    "open_access_url": "https://arxiv.org/pdf/1912.05185"
+  },
+  "文献/配电恢复专题扩充/P10-面向运行方式调整和恢复的有向图重构.md": {
+    "title": "面向运行方式调整和恢复的有向图重构",
+    "category": "文献",
+    "citation": "Haifeng HONG, Zhesheng HU, Ruipeng GUO, Jun MA et al.. Journal of Modern Power Systems and Clean Energy, 2017, 5(1), 142-149. DOI 10.1007/s40565-016-0198-3.",
+    "source_url": "https://doi.org/10.1007/s40565-016-0198-3",
+    "stages": "候选比选；网络拓扑与转供",
+    "id": "P10",
+    "format": "中文导读",
+    "doi": "10.1007/s40565-016-0198-3",
+    "original_title": "Directed graph-based distribution network reconfiguration for operation mode adjustment and service restoration considering distributed generation",
+    "authors": [
+      "Haifeng HONG",
+      "Zhesheng HU",
+      "Ruipeng GUO",
+      "Jun MA",
+      "Jiong TIAN"
+    ],
+    "venue": "Journal of Modern Power Systems and Clean Energy",
+    "year": 2017,
+    "open_access_url": "https://link.springer.com/content/pdf/10.1007/s40565-016-0198-3.pdf"
+  },
+  "文献/配电恢复专题扩充/P11-通过网络重构实现配电网供电恢复.md": {
+    "title": "通过网络重构实现配电网供电恢复",
+    "category": "文献",
+    "citation": "D. Shirmohammadi. IEEE Transactions on Power Delivery, 1992, 7(2), 952-958. DOI 10.1109/61.127104.",
+    "source_url": "https://doi.org/10.1109/61.127104",
+    "stages": "候选比选；网络拓扑与转供",
+    "id": "P11",
+    "format": "中文导读",
+    "doi": "10.1109/61.127104",
+    "original_title": "Service restoration in distribution networks via network reconfiguration",
+    "authors": [
+      "D. Shirmohammadi"
+    ],
+    "venue": "IEEE Transactions on Power Delivery",
+    "year": 1992
+  },
+  "文献/配电恢复专题扩充/P12-面向供电恢复与负荷均衡的馈线重构.md": {
+    "title": "面向供电恢复与负荷均衡的馈线重构",
+    "category": "文献",
+    "citation": "Qin Zhou, D. Shirmohammadi, W.-H.E. Liu. IEEE Transactions on Power Systems, 1997, 12(2), 724-729. DOI 10.1109/59.589664.",
+    "source_url": "https://doi.org/10.1109/59.589664",
+    "stages": "候选比选；网络拓扑与转供",
+    "id": "P12",
+    "format": "中文导读",
+    "doi": "10.1109/59.589664",
+    "original_title": "Distribution feeder reconfiguration for service restoration and load balancing",
+    "authors": [
+      "Qin Zhou",
+      "D. Shirmohammadi",
+      "W.-H.E. Liu"
+    ],
+    "venue": "IEEE Transactions on Power Systems",
+    "year": 1997
+  },
+  "文献/配电恢复专题扩充/P13-考虑优先用户的多目标多约束恢复.md": {
+    "title": "考虑优先用户的多目标多约束恢复",
+    "category": "文献",
+    "citation": "Y. Kumar, B. Das, J. Sharma. IEEE Transactions on Power Delivery, 2008, 23(1), 261-270. DOI 10.1109/tpwrd.2007.905412.",
+    "source_url": "https://doi.org/10.1109/tpwrd.2007.905412",
+    "stages": "候选比选；网络拓扑与转供",
+    "id": "P13",
+    "format": "中文导读",
+    "doi": "10.1109/tpwrd.2007.905412",
+    "original_title": "Multiobjective, Multiconstraint Service Restoration of Electric Power Distribution System With Priority Customers",
+    "authors": [
+      "Y. Kumar",
+      "B. Das",
+      "J. Sharma"
+    ],
+    "venue": "IEEE Transactions on Power Delivery",
+    "year": 2008
+  },
+  "文献/配电恢复专题扩充/P14-配网重构和电容器控制的分层恢复.md": {
+    "title": "配网重构和电容器控制的分层恢复",
+    "category": "文献",
+    "citation": "Karen Nan Miu, Hsiao-Dong Chiang, R.J. McNulty. IEEE Transactions on Power Systems, 2000, 15(3), 1001-1007. DOI 10.1109/59.871725.",
+    "source_url": "https://doi.org/10.1109/59.871725",
+    "stages": "候选比选；网络拓扑与转供",
+    "id": "P14",
+    "format": "中文导读",
+    "doi": "10.1109/59.871725",
+    "original_title": "Multi-tier service restoration through network reconfiguration and capacitor control for large-scale radial distribution networks",
+    "authors": [
+      "Karen Nan Miu",
+      "Hsiao-Dong Chiang",
+      "R.J. McNulty"
+    ],
+    "venue": "IEEE Transactions on Power Systems",
+    "year": 2000
+  },
+  "文献/配电恢复专题扩充/P15-配电系统优化中的辐射性建模.md": {
+    "title": "配电系统优化中的辐射性建模",
+    "category": "文献",
+    "citation": "Marina Lavorato, John F. Franco, Marcos J. Rider, Rubén Romero. IEEE Transactions on Power Systems, 2012, 27(1), 172-180. DOI 10.1109/tpwrs.2011.2161349.",
+    "source_url": "https://doi.org/10.1109/tpwrs.2011.2161349",
+    "stages": "候选比选；网络拓扑与转供",
+    "id": "P15",
+    "format": "中文导读",
+    "doi": "10.1109/tpwrs.2011.2161349",
+    "original_title": "Imposing Radiality Constraints in Distribution System Optimization Problems",
+    "authors": [
+      "Marina Lavorato",
+      "John F. Franco",
+      "Marcos J. Rider",
+      "Rubén Romero"
+    ],
+    "venue": "IEEE Transactions on Power Systems",
+    "year": 2012
+  },
+  "文献/配电恢复专题扩充/P16-馈线重构与恢复的简化方法.md": {
+    "title": "馈线重构与恢复的简化方法",
+    "category": "文献",
+    "citation": "S. SIVANAGARAJU, T. RAMANA. Electric Power Components and Systems, 2004, 32(9), 883-892. DOI 10.1080/15325000490253579.",
+    "source_url": "https://doi.org/10.1080/15325000490253579",
+    "stages": "候选比选；网络拓扑与转供",
+    "id": "P16",
+    "format": "中文导读",
+    "doi": "10.1080/15325000490253579",
+    "original_title": "A Simple Method for Feeder Reconfiguration and Service Restoration of Distribution Networks",
+    "authors": [
+      "S. SIVANAGARAJU",
+      "T. RAMANA"
+    ],
+    "venue": "Electric Power Components and Systems",
+    "year": 2004
+  },
+  "文献/配电恢复专题扩充/P17-计及开关装置特性的顺序恢复.md": {
+    "title": "计及开关装置特性的顺序恢复",
+    "category": "文献",
+    "citation": "Anmar Arif, Bai Cui, Zhaoyu Wang. IEEE Transactions on Power Systems, 2022, 37(1), 317-329. DOI 10.1109/tpwrs.2021.3097538.",
+    "source_url": "https://doi.org/10.1109/tpwrs.2021.3097538",
+    "stages": "动作顺序；逐状态电气校核",
+    "id": "P17",
+    "format": "中文导读",
+    "doi": "10.1109/tpwrs.2021.3097538",
+    "original_title": "Switching Device-Cognizant Sequential Distribution System Restoration",
+    "authors": [
+      "Anmar Arif",
+      "Bai Cui",
+      "Zhaoyu Wang"
+    ],
+    "venue": "IEEE Transactions on Power Systems",
+    "year": 2022,
+    "open_access_url": "https://arxiv.org/pdf/2011.08236"
+  },
+  "文献/配电恢复专题扩充/P18-主动配电系统和微网的多时步恢复.md": {
+    "title": "主动配电系统和微网的多时步恢复",
+    "category": "文献",
+    "citation": "Bo Chen, Chen Chen, Jianhui Wang, Karen L. Butler-Purry. IEEE Transactions on Smart Grid, 2018, 9(6), 6793-6805. DOI 10.1109/tsg.2017.2723798.",
+    "source_url": "https://doi.org/10.1109/tsg.2017.2723798",
+    "stages": "动作顺序；逐状态电气校核",
+    "id": "P18",
+    "format": "中文导读",
+    "doi": "10.1109/tsg.2017.2723798",
+    "original_title": "Multi-Time Step Service Restoration for Advanced Distribution Systems and Microgrids",
+    "authors": [
+      "Bo Chen",
+      "Chen Chen",
+      "Jianhui Wang",
+      "Karen L. Butler-Purry"
+    ],
+    "venue": "IEEE Transactions on Smart Grid",
+    "year": 2018,
+    "open_access_url": "https://www.osti.gov/servlets/purl/1402493"
+  },
+  "文献/配电恢复专题扩充/P19-计及时变冷负荷启动的鲁棒恢复.md": {
+    "title": "计及时变冷负荷启动的鲁棒恢复",
+    "category": "文献",
+    "citation": "Meng Song, Reza Roofegari nejad, Wei Sun. IEEE Transactions on Power Systems, 2021, 36(4), 3204-3215. DOI 10.1109/tpwrs.2020.3048036.",
+    "source_url": "https://doi.org/10.1109/tpwrs.2020.3048036",
+    "stages": "动作顺序；逐状态电气校核",
+    "id": "P19",
+    "format": "中文导读",
+    "doi": "10.1109/tpwrs.2020.3048036",
+    "original_title": "Robust Distribution System Load Restoration With Time-Dependent Cold Load Pickup",
+    "authors": [
+      "Meng Song",
+      "Reza Roofegari nejad",
+      "Wei Sun"
+    ],
+    "venue": "IEEE Transactions on Power Systems",
+    "year": 2021,
+    "open_access_url": "https://www.osti.gov/servlets/purl/1820635"
+  },
+  "文献/配电恢复专题扩充/P20-配电网恢复中的开关序列优化.md": {
+    "title": "配电网恢复中的开关序列优化",
+    "category": "文献",
+    "citation": "Irena Dukovska, Johan Morren, Han J.G. Slootweg. 2020 IEEE PES Innovative Smart Grid Technologies Europe (ISGT-Europe), 2020, 6-10. DOI 10.1109/isgt-europe47291.2020.9248817.",
+    "source_url": "https://doi.org/10.1109/isgt-europe47291.2020.9248817",
+    "stages": "动作顺序；逐状态电气校核",
+    "id": "P20",
+    "format": "中文导读",
+    "doi": "10.1109/isgt-europe47291.2020.9248817",
+    "original_title": "Switching Sequence Optimization for Service Restoration in Distribution Networks",
+    "authors": [
+      "Irena Dukovska",
+      "Johan Morren",
+      "Han J.G. Slootweg"
+    ],
+    "venue": "2020 IEEE PES Innovative Smart Grid Technologies Europe (ISGT-Europe)",
+    "year": 2020,
+    "open_access_url": "https://research.tue.nl/en/publications/f5d13cdb-0485-4a6a-8b0c-3704f252aaef"
+  },
+  "文献/配电恢复专题扩充/P21-不平衡三相配网的恢复及检修开关顺序.md": {
+    "title": "不平衡三相配网的恢复及检修开关顺序",
+    "category": "文献",
+    "citation": "Juan Camilo Lopez, John F. Franco, Marcos J. Rider, Ruben Romero. IEEE Transactions on Smart Grid, 2018, 9(6), 6058-6068. DOI 10.1109/tsg.2017.2703152.",
+    "source_url": "https://doi.org/10.1109/tsg.2017.2703152",
+    "stages": "动作顺序；逐状态电气校核",
+    "id": "P21",
+    "format": "中文导读",
+    "doi": "10.1109/tsg.2017.2703152",
+    "original_title": "Optimal Restoration/Maintenance Switching Sequence of Unbalanced Three-Phase Distribution Systems",
+    "authors": [
+      "Juan Camilo Lopez",
+      "John F. Franco",
+      "Marcos J. Rider",
+      "Ruben Romero"
+    ],
+    "venue": "IEEE Transactions on Smart Grid",
+    "year": 2018,
+    "open_access_url": "http://hdl.handle.net/11449/185185"
+  },
+  "文献/配电恢复专题扩充/P22-柔性软开点与时变冷负荷约束下的顺序复电.md": {
+    "title": "柔性软开点与时变冷负荷约束下的顺序复电",
+    "category": "文献",
+    "citation": "Yifei Wang, Xiaoyun Su, Meng Song, Wei Jiang et al.. IEEE Transactions on Smart Grid, 2023, 14(5), 3427-3438. DOI 10.1109/tsg.2023.3262199.",
+    "source_url": "https://doi.org/10.1109/tsg.2023.3262199",
+    "stages": "动作顺序；逐状态电气校核",
+    "id": "P22",
+    "format": "中文导读",
+    "doi": "10.1109/tsg.2023.3262199",
+    "original_title": "Sequential Load Restoration With Soft Open Points and Time-Dependent Cold Load Pickup for Resilient Distribution Systems",
+    "authors": [
+      "Yifei Wang",
+      "Xiaoyun Su",
+      "Meng Song",
+      "Wei Jiang",
+      "Mohammad Shahidehpour",
+      "Qingshan Xu"
+    ],
+    "venue": "IEEE Transactions on Smart Grid",
+    "year": 2023
+  },
+  "文献/配电恢复专题扩充/P23-配电馈线冷负荷启动建模.md": {
+    "title": "配电馈线冷负荷启动建模",
+    "category": "文献",
+    "citation": "R.C. Leou, Z.L. Gaing, C.N. Lu, B.S. Chang et al.. Electric Power Systems Research, 1996, 36(3), 163-168. DOI 10.1016/0378-7796(95)01027-0.",
+    "source_url": "https://doi.org/10.1016/0378-7796(95)01027-0",
+    "stages": "动作顺序；逐状态电气校核",
+    "id": "P23",
+    "format": "中文导读",
+    "doi": "10.1016/0378-7796(95)01027-0",
+    "original_title": "Distribution system feeder cold load pickup model",
+    "authors": [
+      "R.C. Leou",
+      "Z.L. Gaing",
+      "C.N. Lu",
+      "B.S. Chang",
+      "C.L. Cheng"
+    ],
+    "venue": "Electric Power Systems Research",
+    "year": 1996
+  },
+  "文献/配电恢复专题扩充/P24-计及分相冷负荷行为的频率约束恢复.md": {
+    "title": "计及分相冷负荷行为的频率约束恢复",
+    "category": "文献",
+    "citation": "Dunjian Xie, Yan Xu, Sivakumar Nadarajan, Vaiyapuri Viswanathan et al.. IEEE Transactions on Power Systems, 2024, 39(1), 107-118. DOI 10.1109/tpwrs.2022.3225798.",
+    "source_url": "https://doi.org/10.1109/tpwrs.2022.3225798",
+    "stages": "动作顺序；逐状态电气校核",
+    "id": "P24",
+    "format": "中文导读",
+    "doi": "10.1109/tpwrs.2022.3225798",
+    "original_title": "Dynamic Frequency-Constrained Load Restoration Considering Multi-Phase Cold Load Pickup Behaviors",
+    "authors": [
+      "Dunjian Xie",
+      "Yan Xu",
+      "Sivakumar Nadarajan",
+      "Vaiyapuri Viswanathan",
+      "Amit Kumar Gupta"
+    ],
+    "venue": "IEEE Transactions on Power Systems",
+    "year": 2024
+  },
+  "文献/配电恢复专题扩充/P25-在韧性配电系统中用微网恢复关键负荷.md": {
+    "title": "在韧性配电系统中用微网恢复关键负荷",
+    "category": "文献",
+    "citation": "Yin Xu, Chen-Ching Liu, Kevin P. Schneider, Francis K. Tuffner et al.. IEEE Transactions on Smart Grid, 2018, 9(1), 426-437. DOI 10.1109/tsg.2016.2591531.",
+    "source_url": "https://doi.org/10.1109/tsg.2016.2591531",
+    "stages": "候选比选；分布式电源与微网",
+    "id": "P25",
+    "format": "中文导读",
+    "doi": "10.1109/tsg.2016.2591531",
+    "original_title": "Microgrids for Service Restoration to Critical Load in a Resilient Distribution System",
+    "authors": [
+      "Yin Xu",
+      "Chen-Ching Liu",
+      "Kevin P. Schneider",
+      "Francis K. Tuffner",
+      "Dan T. Ton"
+    ],
+    "venue": "IEEE Transactions on Smart Grid",
+    "year": 2018
+  },
+  "文献/配电恢复专题扩充/P26-微网和需求响应协同参与配网恢复.md": {
+    "title": "微网和需求响应协同参与配网恢复",
+    "category": "文献",
+    "citation": "Ali Shakeri Kahnamouei, Saeed Lotfifard. IEEE Systems Journal, 2022, 16(2), 3048-3059. DOI 10.1109/jsyst.2021.3097263.",
+    "source_url": "https://doi.org/10.1109/jsyst.2021.3097263",
+    "stages": "候选比选；分布式电源与微网",
+    "id": "P26",
+    "format": "中文导读",
+    "doi": "10.1109/jsyst.2021.3097263",
+    "original_title": "Enhancing Resilience of Distribution Networks by Coordinating Microgrids and Demand Response Programs in Service Restoration",
+    "authors": [
+      "Ali Shakeri Kahnamouei",
+      "Saeed Lotfifard"
+    ],
+    "venue": "IEEE Systems Journal",
+    "year": 2022,
+    "open_access_url": "https://arxiv.org/pdf/2107.06347"
+  },
+  "文献/配电恢复专题扩充/P27-用微网恢复配网关键负荷的韧性方法.md": {
+    "title": "用微网恢复配网关键负荷的韧性方法",
+    "category": "文献",
+    "citation": "Haixiang Gao, Ying Chen, Yin Xu, Chen-Ching Liu. IEEE Transactions on Smart Grid, 2016, 7(6), 2837-2848. DOI 10.1109/tsg.2016.2550625.",
+    "source_url": "https://doi.org/10.1109/tsg.2016.2550625",
+    "stages": "候选比选；分布式电源与微网",
+    "id": "P27",
+    "format": "中文导读",
+    "doi": "10.1109/tsg.2016.2550625",
+    "original_title": "Resilience-Oriented Critical Load Restoration Using Microgrids in Distribution Systems",
+    "authors": [
+      "Haixiang Gao",
+      "Ying Chen",
+      "Yin Xu",
+      "Chen-Ching Liu"
+    ],
+    "venue": "IEEE Transactions on Smart Grid",
+    "year": 2016
+  },
+  "文献/配电恢复专题扩充/P28-考虑新能源不确定性和频率约束的鲁棒恢复.md": {
+    "title": "考虑新能源不确定性和频率约束的鲁棒恢复",
+    "category": "文献",
+    "citation": "Dunjian Xie, Yan Xu. 2023 IEEE 7th Conference on Energy Internet and Energy System Integration (EI2), 2023, 4421-4426. DOI 10.1109/ei259745.2023.10512831.",
+    "source_url": "https://doi.org/10.1109/ei259745.2023.10512831",
+    "stages": "候选比选；分布式电源与微网",
+    "id": "P28",
+    "format": "中文导读",
+    "doi": "10.1109/ei259745.2023.10512831",
+    "original_title": "Frequency-Constrained Robust Service Restoration of Distribution Networks Under Renewable Power Uncertainty",
+    "authors": [
+      "Dunjian Xie",
+      "Yan Xu"
+    ],
+    "venue": "2023 IEEE 7th Conference on Energy Internet and Energy System Integration (EI2)",
+    "year": 2023
+  },
+  "文献/配电恢复专题扩充/P29-计及移动储能的配网恢复策略.md": {
+    "title": "计及移动储能的配网恢复策略",
+    "category": "文献",
+    "citation": "Yuliang Jiang, Guoliang Zhang, Dan Fang, Ning Sun. Journal of Physics: Conference Series, 2024. DOI 10.1088/1742-6596/2774/1/012074.",
+    "source_url": "https://doi.org/10.1088/1742-6596/2774/1/012074",
+    "stages": "候选比选；分布式电源与微网",
+    "id": "P29",
+    "format": "中文导读",
+    "doi": "10.1088/1742-6596/2774/1/012074",
+    "original_title": "Distribution Network Restoration Strategy Considering Mobile Energy Storage Systems",
+    "authors": [
+      "Yuliang Jiang",
+      "Guoliang Zhang",
+      "Dan Fang",
+      "Ning Sun"
+    ],
+    "venue": "Journal of Physics: Conference Series",
+    "year": 2024,
+    "open_access_url": "https://doi.org/10.1088/1742-6596/2774/1/012074"
+  },
+  "文献/配电恢复专题扩充/P30-互联微网中的分布式风险约束负荷恢复.md": {
+    "title": "互联微网中的分布式风险约束负荷恢复",
+    "category": "文献",
+    "citation": "Feifan Shen, Qiuwei Wu, Jin Zhao, Wei Wei et al.. IEEE Transactions on Smart Grid, 2020, 11(6), 4574-4586. DOI 10.1109/tsg.2020.2995099.",
+    "source_url": "https://doi.org/10.1109/tsg.2020.2995099",
+    "stages": "候选比选；分布式电源与微网",
+    "id": "P30",
+    "format": "中文导读",
+    "doi": "10.1109/tsg.2020.2995099",
+    "original_title": "Distributed Risk-Limiting Load Restoration in Unbalanced Distribution Systems With Networked Microgrids",
+    "authors": [
+      "Feifan Shen",
+      "Qiuwei Wu",
+      "Jin Zhao",
+      "Wei Wei",
+      "Nikos D. Hatziargyriou",
+      "Feng Liu"
+    ],
+    "venue": "IEEE Transactions on Smart Grid",
+    "year": 2020,
+    "open_access_url": "https://orbit.dtu.dk/en/publications/cb15b995-aea7-400a-8b53-498e01c96363"
+  },
+  "文献/配电恢复专题扩充/P31-考虑电源不平衡运行的三相微网恢复.md": {
+    "title": "考虑电源不平衡运行的三相微网恢复",
+    "category": "文献",
+    "citation": "Zeyu Wang, Jianhui Wang, Chen Chen. IEEE Transactions on Smart Grid, 2018, 9(4), 3594-3604. DOI 10.1109/tsg.2016.2621412.",
+    "source_url": "https://doi.org/10.1109/tsg.2016.2621412",
+    "stages": "候选比选；分布式电源与微网",
+    "id": "P31",
+    "format": "中文导读",
+    "doi": "10.1109/tsg.2016.2621412",
+    "original_title": "A Three-Phase Microgrid Restoration Model Considering Unbalanced Operation of Distributed Generation",
+    "authors": [
+      "Zeyu Wang",
+      "Jianhui Wang",
+      "Chen Chen"
+    ],
+    "venue": "IEEE Transactions on Smart Grid",
+    "year": 2018,
+    "open_access_url": "https://www.osti.gov/servlets/purl/1400277"
+  },
+  "文献/配电恢复专题扩充/P32-计及微网形成和调压装置的主动配网恢复.md": {
+    "title": "计及微网形成和调压装置的主动配网恢复",
+    "category": "文献",
+    "citation": "Leonardo H. Macedo, Gregorio Muñoz-Delgado, Javier Contreras, Rubén Romero. IEEE Transactions on Industry Applications, 2021, 57(6), 5758-5771. DOI 10.1109/tia.2021.3116559.",
+    "source_url": "https://doi.org/10.1109/tia.2021.3116559",
+    "stages": "候选比选；分布式电源与微网",
+    "id": "P32",
+    "format": "中文导读",
+    "doi": "10.1109/tia.2021.3116559",
+    "original_title": "Optimal Service Restoration in Active Distribution Networks Considering Microgrid Formation and Voltage Control Devices",
+    "authors": [
+      "Leonardo H. Macedo",
+      "Gregorio Muñoz-Delgado",
+      "Javier Contreras",
+      "Rubén Romero"
+    ],
+    "venue": "IEEE Transactions on Industry Applications",
+    "year": 2021,
+    "open_access_url": "https://repositorio.unesp.br/bitstreams/7f0c012c-0298-48b7-9334-ae72e746b532/download"
+  },
+  "文献/配电恢复专题扩充/P33-面向 ADMS 的电流电压形式不平衡交流最优潮流.md": {
+    "title": "面向 ADMS 的电流电压形式不平衡交流最优潮流",
+    "category": "文献",
+    "citation": "Zahra Soltani, Mojdeh Khorsand, Shanshan Ma. IEEE Open Journal of Industry Applications, 2024, 5, 155-167. DOI 10.1109/ojia.2024.3367547.",
+    "source_url": "https://doi.org/10.1109/ojia.2024.3367547",
+    "stages": "逐状态电气校核；三相潮流",
+    "id": "P33",
+    "format": "中文导读",
+    "doi": "10.1109/ojia.2024.3367547",
+    "original_title": "Current–Voltage Unbalanced Distribution AC Optimal Power Flow for Advanced Distribution Management System Applications",
+    "authors": [
+      "Zahra Soltani",
+      "Mojdeh Khorsand",
+      "Shanshan Ma"
+    ],
+    "venue": "IEEE Open Journal of Industry Applications",
+    "year": 2024,
+    "open_access_url": "https://ieeexplore.ieee.org/ielx7/8782707/8920119/10440561.pdf"
+  },
+  "文献/配电恢复专题扩充/P34-不平衡三相配电线性潮流性能比较.md": {
+    "title": "不平衡三相配电线性潮流性能比较",
+    "category": "文献",
+    "citation": "Amin Khodaei, Nayeem M. Abdullah, Aleksi Paaso, Shay Bahramirad. 2020 IEEE/PES Transmission and Distribution Conference and Exposition (T&D), 2020, 1-5. DOI 10.1109/td39804.2020.9300039.",
+    "source_url": "https://doi.org/10.1109/td39804.2020.9300039",
+    "stages": "逐状态电气校核；三相潮流",
+    "id": "P34",
+    "format": "中文导读",
+    "doi": "10.1109/td39804.2020.9300039",
+    "original_title": "Performance Analysis of Unbalanced Three-Phase Linear Distribution Power Flow Model",
+    "authors": [
+      "Amin Khodaei",
+      "Nayeem M. Abdullah",
+      "Aleksi Paaso",
+      "Shay Bahramirad"
+    ],
+    "venue": "2020 IEEE/PES Transmission and Distribution Conference and Exposition (T&D)",
+    "year": 2020
+  },
+  "文献/配电恢复专题扩充/P35-中低压不平衡配网的统一潮流模型对比.md": {
+    "title": "中低压不平衡配网的统一潮流模型对比",
+    "category": "文献",
+    "citation": "Masoume Mahmoodi, S. Mahdi Noori R.A., Lachlan Blackhall, Paul Scott. Sustainable Energy, Grids and Networks, 2024, 38, 101339. DOI 10.1016/j.segan.2024.101339.",
+    "source_url": "https://doi.org/10.1016/j.segan.2024.101339",
+    "stages": "逐状态电气校核；三相潮流",
+    "id": "P35",
+    "format": "中文导读",
+    "doi": "10.1016/j.segan.2024.101339",
+    "original_title": "A comparison on power flow models for optimal power flow studies in integrated medium-low voltage unbalanced distribution systems",
+    "authors": [
+      "Masoume Mahmoodi",
+      "S. Mahdi Noori R.A.",
+      "Lachlan Blackhall",
+      "Paul Scott"
+    ],
+    "venue": "Sustainable Energy, Grids and Networks",
+    "year": 2024,
+    "open_access_url": "https://www.sciencedirect.com/science/article/pii/S2352467724000687/pdf"
+  },
+  "文献/配电恢复专题扩充/P36-三相不平衡辐射配网潮流解法.md": {
+    "title": "三相不平衡辐射配网潮流解法",
+    "category": "文献",
+    "citation": "R. RANJAN, B. VENKATESH, A. CHATURVEDI, D. DAS. Electric Power Components and Systems, 2004, 32(4), 421-433. DOI 10.1080/15325000490217452.",
+    "source_url": "https://doi.org/10.1080/15325000490217452",
+    "stages": "逐状态电气校核；三相潮流",
+    "id": "P36",
+    "format": "中文导读",
+    "doi": "10.1080/15325000490217452",
+    "original_title": "Power Flow Solution of Three-Phase Unbalanced Radial Distribution Network",
+    "authors": [
+      "R. RANJAN",
+      "B. VENKATESH",
+      "A. CHATURVEDI",
+      "D. DAS"
+    ],
+    "venue": "Electric Power Components and Systems",
+    "year": 2004
+  },
+  "文献/配电恢复专题扩充/P37-带 PV 节点的主动配电网线性三相潮流.md": {
+    "title": "带 PV 节点的主动配电网线性三相潮流",
+    "category": "文献",
+    "citation": "Yi Wang, Ning Zhang, Hai Li, Jingwei Yang et al.. CSEE Journal of Power and Energy Systems, 2017, 3(3), 321-324. DOI 10.17775/cseejpes.2017.00240.",
+    "source_url": "https://doi.org/10.17775/cseejpes.2017.00240",
+    "stages": "逐状态电气校核；三相潮流",
+    "id": "P37",
+    "format": "中文导读",
+    "doi": "10.17775/cseejpes.2017.00240",
+    "original_title": "Linear three-phase power flow for unbalanced active distribution networks with PV nodes",
+    "authors": [
+      "Yi Wang",
+      "Ning Zhang",
+      "Hai Li",
+      "Jingwei Yang",
+      "Chongqing Kang"
+    ],
+    "venue": "CSEE Journal of Power and Energy Systems",
+    "year": 2017,
+    "open_access_url": "https://doi.org/10.17775/cseejpes.2017.00240"
+  },
+  "文献/配电恢复专题扩充/P38-不平衡三相配网牛顿潮流方法.md": {
+    "title": "不平衡三相配网牛顿潮流方法",
+    "category": "文献",
+    "citation": "Baljinnyam Sereeter, Kees Vuik, Cees Witteveen. Energies, 2017. DOI 10.3390/en10101658.",
+    "source_url": "https://doi.org/10.3390/en10101658",
+    "stages": "逐状态电气校核；三相潮流",
+    "id": "P38",
+    "format": "中文导读",
+    "doi": "10.3390/en10101658",
+    "original_title": "Newton Power Flow Methods for Unbalanced Three-Phase Distribution Networks",
+    "authors": [
+      "Baljinnyam Sereeter",
+      "Kees Vuik",
+      "Cees Witteveen"
+    ],
+    "venue": "Energies",
+    "year": 2017,
+    "open_access_url": "https://www.mdpi.com/1996-1073/10/10/1658/pdf?version=1508658825"
+  },
+  "文献/配电恢复专题扩充/P39-不平衡配电网动态鲁棒恢复框架.md": {
+    "title": "不平衡配电网动态鲁棒恢复框架",
+    "category": "文献",
+    "citation": "Junjun Xu, Zaijun Wu, Xinghuo Yu, Sheng Cheng et al.. IEEE Transactions on Industrial Informatics, 2020, 16(10), 6301-6312. DOI 10.1109/tii.2020.2964796.",
+    "source_url": "https://doi.org/10.1109/tii.2020.2964796",
+    "stages": "逐状态电气校核；三相潮流",
+    "id": "P39",
+    "format": "中文导读",
+    "doi": "10.1109/tii.2020.2964796",
+    "original_title": "A Dynamic Robust Restoration Framework for Unbalanced Power Distribution Networks",
+    "authors": [
+      "Junjun Xu",
+      "Zaijun Wu",
+      "Xinghuo Yu",
+      "Sheng Cheng",
+      "Qinran Hu",
+      "Qiuwei Wu"
+    ],
+    "venue": "IEEE Transactions on Industrial Informatics",
+    "year": 2020,
+    "open_access_url": "https://orbit.dtu.dk/en/publications/e5623d19-7f3d-4bed-9797-a86a7e9fd4de"
+  },
+  "文献/配电恢复专题扩充/P40-不平衡配电系统的恢复优化.md": {
+    "title": "不平衡配电系统的恢复优化",
+    "category": "文献",
+    "citation": "Sarika Khushalani, Jignesh M. Solanki, Noel N. Schulz. IEEE Transactions on Power Systems, 2007, 22(2), 624-630. DOI 10.1109/tpwrs.2007.894866.",
+    "source_url": "https://doi.org/10.1109/tpwrs.2007.894866",
+    "stages": "逐状态电气校核；三相潮流",
+    "id": "P40",
+    "format": "中文导读",
+    "doi": "10.1109/tpwrs.2007.894866",
+    "original_title": "Optimized Restoration of Unbalanced Distribution Systems",
+    "authors": [
+      "Sarika Khushalani",
+      "Jignesh M. Solanki",
+      "Noel N. Schulz"
+    ],
+    "venue": "IEEE Transactions on Power Systems",
+    "year": 2007
+  },
+  "文献/配电恢复专题扩充/P41-分布式资源与动态微网支持的配网黑启动与恢复.md": {
+    "title": "分布式资源与动态微网支持的配网黑启动与恢复",
+    "category": "文献",
+    "citation": "Salish Maharjan, Cong Bai, Han Wang, Yiyun Yao et al.. IEEE Transactions on Smart Grid, 2025, 16(3), 2100-2114. DOI 10.1109/tsg.2025.3536847.",
+    "source_url": "https://doi.org/10.1109/tsg.2025.3536847",
+    "stages": "专业复核；保护、同期与动态",
+    "id": "P41",
+    "format": "中文导读",
+    "doi": "10.1109/tsg.2025.3536847",
+    "original_title": "Distribution System Blackstart and Restoration Using DERs and Dynamically Formed Microgrids",
+    "authors": [
+      "Salish Maharjan",
+      "Cong Bai",
+      "Han Wang",
+      "Yiyun Yao",
+      "Fei Ding",
+      "Zhaoyu Wang"
+    ],
+    "venue": "IEEE Transactions on Smart Grid",
+    "year": 2025,
+    "open_access_url": "https://arxiv.org/pdf/2411.06567"
+  },
+  "文献/配电恢复专题扩充/P42-计及频率动态的两级仿真辅助顺序恢复.md": {
+    "title": "计及频率动态的两级仿真辅助顺序恢复",
+    "category": "文献",
+    "citation": "Qianzhi Zhang, Zixiao Ma, Yongli Zhu, Zhaoyu Wang. IEEE Transactions on Smart Grid, 2021, 12(5), 3835-3846. DOI 10.1109/tsg.2021.3088006.",
+    "source_url": "https://doi.org/10.1109/tsg.2021.3088006",
+    "stages": "专业复核；保护、同期与动态",
+    "id": "P42",
+    "format": "中文导读",
+    "doi": "10.1109/tsg.2021.3088006",
+    "original_title": "A Two-Level Simulation-Assisted Sequential Distribution System Restoration Model With Frequency Dynamics Constraints",
+    "authors": [
+      "Qianzhi Zhang",
+      "Zixiao Ma",
+      "Yongli Zhu",
+      "Zhaoyu Wang"
+    ],
+    "venue": "IEEE Transactions on Smart Grid",
+    "year": 2021,
+    "open_access_url": "https://arxiv.org/pdf/2101.06512"
+  },
+  "文献/配电恢复专题扩充/P43-构网逆变器条件下的微网间同期.md": {
+    "title": "构网逆变器条件下的微网间同期",
+    "category": "文献",
+    "citation": "Maximiliano Ferrari, Michael Starke, John Smith, Omar Rodriguez. 2024 IEEE Energy Conversion Congress and Exposition (ECCE), 2024, 779-783. DOI 10.1109/ecce55643.2024.10861523.",
+    "source_url": "https://doi.org/10.1109/ecce55643.2024.10861523",
+    "stages": "专业复核；保护、同期与动态",
+    "id": "P43",
+    "format": "中文导读",
+    "doi": "10.1109/ecce55643.2024.10861523",
+    "original_title": "Microgrid to Microgrid Synchronization with Grid-Forming Inverters: Challenges and Solution",
+    "authors": [
+      "Maximiliano Ferrari",
+      "Michael Starke",
+      "John Smith",
+      "Omar Rodriguez"
+    ],
+    "venue": "2024 IEEE Energy Conversion Congress and Exposition (ECCE)",
+    "year": 2024
+  },
+  "文献/配电恢复专题扩充/P44-基于构网逆变器的多微网黑启动方法.md": {
+    "title": "基于构网逆变器的多微网黑启动方法",
+    "category": "文献",
+    "citation": "Elliott Fix, Abhishek Banerjee, Ulrich Muenz, Gab-Su Seo. 2023 IEEE Power & Energy Society Innovative Smart Grid Technologies Conference (ISGT), 2023, 1-5. DOI 10.1109/isgt51731.2023.10066412.",
+    "source_url": "https://doi.org/10.1109/isgt51731.2023.10066412",
+    "stages": "专业复核；保护、同期与动态",
+    "id": "P44",
+    "format": "中文导读",
+    "doi": "10.1109/isgt51731.2023.10066412",
+    "original_title": "Investigating Multi-Microgrid Black Start Methods Using Grid-Forming Inverters",
+    "authors": [
+      "Elliott Fix",
+      "Abhishek Banerjee",
+      "Ulrich Muenz",
+      "Gab-Su Seo"
+    ],
+    "venue": "2023 IEEE Power & Energy Society Innovative Smart Grid Technologies Conference (ISGT)",
+    "year": 2023
+  },
+  "文献/配电恢复专题扩充/P45-基于自适应过电流保护配合的微网保护.md": {
+    "title": "基于自适应过电流保护配合的微网保护",
+    "category": "文献",
+    "citation": "Haneen Bawayan, Mohamed Younis. Electricity, 2021. DOI 10.3390/electricity2040031.",
+    "source_url": "https://doi.org/10.3390/electricity2040031",
+    "stages": "专业复核；保护、同期与动态",
+    "id": "P45",
+    "format": "中文导读",
+    "doi": "10.3390/electricity2040031",
+    "original_title": "Microgrid Protection through Adaptive Overcurrent Relay Coordination",
+    "authors": [
+      "Haneen Bawayan",
+      "Mohamed Younis"
+    ],
+    "venue": "Electricity",
+    "year": 2021,
+    "open_access_url": "https://www.mdpi.com/2673-4826/2/4/31/pdf?version=1636120445"
+  },
+  "文献/配电恢复专题扩充/P46-构网逆变器和智能断路器支持的自主微网恢复.md": {
+    "title": "构网逆变器和智能断路器支持的自主微网恢复",
+    "category": "文献",
+    "citation": "Abhishek Banerjee, Amit Pandey, Uttam Reddy Pailla, Gab-Su Seo et al.. 2022 IEEE Power & Energy Society General Meeting (PESGM), 2022, 1-5. DOI 10.1109/pesgm48719.2022.9916679.",
+    "source_url": "https://doi.org/10.1109/pesgm48719.2022.9916679",
+    "stages": "专业复核；保护、同期与动态",
+    "id": "P46",
+    "format": "中文导读",
+    "doi": "10.1109/pesgm48719.2022.9916679",
+    "original_title": "Autonomous Microgrid Restoration Using Grid-Forming Inverters and Smart Circuit Breakers",
+    "authors": [
+      "Abhishek Banerjee",
+      "Amit Pandey",
+      "Uttam Reddy Pailla",
+      "Gab-Su Seo",
+      "Shashank Shekhar",
+      "Himanshu Jain",
+      "Yashen Lin",
+      "Xiaofan Wu",
+      "Joachim Bamberger",
+      "Ulrich Muenz"
+    ],
+    "venue": "2022 IEEE Power & Energy Society General Meeting (PESGM)",
+    "year": 2022
+  },
+  "文献/配电恢复专题扩充/P47-面向供电恢复的无通信自适应过电流保护配合.md": {
+    "title": "面向供电恢复的无通信自适应过电流保护配合",
+    "category": "文献",
+    "citation": "JunYing Wong, ChiaKwang Tan, N.A. Rahim, Rodney H.G. Tan et al.. Energy Reports, 2025, 13, 256-263. DOI 10.1016/j.egyr.2024.12.015.",
+    "source_url": "https://doi.org/10.1016/j.egyr.2024.12.015",
+    "stages": "专业复核；保护、同期与动态",
+    "id": "P47",
+    "format": "中文导读",
+    "doi": "10.1016/j.egyr.2024.12.015",
+    "original_title": "Communication-less adaptive overcurrent relay coordination for service restoration in distribution systems",
+    "authors": [
+      "JunYing Wong",
+      "ChiaKwang Tan",
+      "N.A. Rahim",
+      "Rodney H.G. Tan",
+      "Sook-Chin Yip"
+    ],
+    "venue": "Energy Reports",
+    "year": 2025,
+    "open_access_url": "https://www.sciencedirect.com/science/article/pii/S2352484724008266/pdf"
+  },
+  "文献/配电恢复专题扩充/P48-构网逆变器的综合同期与平滑模式切换.md": {
+    "title": "构网逆变器的综合同期与平滑模式切换",
+    "category": "文献",
+    "citation": "Jing Wang, Annabelle Pratt, Murali Baggu. 2019 IEEE Power & Energy Society General Meeting (PESGM), 2019, 1-5. DOI 10.1109/pesgm40551.2019.8973453.",
+    "source_url": "https://doi.org/10.1109/pesgm40551.2019.8973453",
+    "stages": "专业复核；保护、同期与动态",
+    "id": "P48",
+    "format": "中文导读",
+    "doi": "10.1109/pesgm40551.2019.8973453",
+    "original_title": "Integrated Synchronization Control of Grid-Forming Inverters for Smooth Microgrid Transition",
+    "authors": [
+      "Jing Wang",
+      "Annabelle Pratt",
+      "Murali Baggu"
+    ],
+    "venue": "2019 IEEE Power & Energy Society General Meeting (PESGM)",
+    "year": 2019,
+    "open_access_url": "https://www.osti.gov/servlets/purl/1760678"
+  },
+  "文献/配电恢复专题扩充/P49-抢修、移动电动车与柔性互联微网的多时段恢复.md": {
+    "title": "抢修、移动电动车与柔性互联微网的多时段恢复",
+    "category": "文献",
+    "citation": "Tao Ding, Zekai Wang, Wenhao Jia, Bo Chen et al.. IEEE Transactions on Smart Grid, 2020, 11(6), 4795-4808. DOI 10.1109/tsg.2020.3001952.",
+    "source_url": "https://doi.org/10.1109/tsg.2020.3001952",
+    "stages": "结果复核；反馈重算与应急资源",
+    "id": "P49",
+    "format": "中文导读",
+    "doi": "10.1109/tsg.2020.3001952",
+    "original_title": "Multiperiod Distribution System Restoration With Routing Repair Crews, Mobile Electric Vehicles, and Soft-Open-Point Networked Microgrids",
+    "authors": [
+      "Tao Ding",
+      "Zekai Wang",
+      "Wenhao Jia",
+      "Bo Chen",
+      "Chen Chen",
+      "Mohammad Shahidehpour"
+    ],
+    "venue": "IEEE Transactions on Smart Grid",
+    "year": 2020,
+    "open_access_url": "https://www.osti.gov/servlets/purl/1818507"
+  },
+  "文献/配电恢复专题扩充/P50-抢修队与移动电源协同的配网灾后恢复物流.md": {
+    "title": "抢修队与移动电源协同的配网灾后恢复物流",
+    "category": "文献",
+    "citation": "Shunbo Lei, Chen Chen, Yupeng Li, Yunhe Hou. IEEE Transactions on Smart Grid, 2019, 10(6), 6187-6202. DOI 10.1109/tsg.2019.2899353.",
+    "source_url": "https://doi.org/10.1109/tsg.2019.2899353",
+    "stages": "结果复核；反馈重算与应急资源",
+    "id": "P50",
+    "format": "中文导读",
+    "doi": "10.1109/tsg.2019.2899353",
+    "original_title": "Resilient Disaster Recovery Logistics of Distribution Systems: Co-Optimize Service Restoration With Repair Crew and Mobile Power Source Dispatch",
+    "authors": [
+      "Shunbo Lei",
+      "Chen Chen",
+      "Yupeng Li",
+      "Yunhe Hou"
+    ],
+    "venue": "IEEE Transactions on Smart Grid",
+    "year": 2019,
+    "open_access_url": "https://arxiv.org/pdf/1806.07581"
+  },
+  "文献/配电恢复专题扩充/P51-维修时长与需求不确定条件下的恢复优化.md": {
+    "title": "维修时长与需求不确定条件下的恢复优化",
+    "category": "文献",
+    "citation": "Anmar Arif, Shanshan Ma, Zhaoyu Wang, Jianhui Wang et al.. IEEE Transactions on Power Systems, 2018, 33(6), 6828-6838. DOI 10.1109/tpwrs.2018.2855102.",
+    "source_url": "https://doi.org/10.1109/tpwrs.2018.2855102",
+    "stages": "结果复核；反馈重算与应急资源",
+    "id": "P51",
+    "format": "中文导读",
+    "doi": "10.1109/tpwrs.2018.2855102",
+    "original_title": "Optimizing Service Restoration in Distribution Systems With Uncertain Repair Time and Demand",
+    "authors": [
+      "Anmar Arif",
+      "Shanshan Ma",
+      "Zhaoyu Wang",
+      "Jianhui Wang",
+      "Sarah M. Ryan",
+      "Chen Chen"
+    ],
+    "venue": "IEEE Transactions on Power Systems",
+    "year": 2018,
+    "open_access_url": "https://arxiv.org/pdf/1806.11076"
+  },
+  "文献/配电恢复专题扩充/P52-考虑交通系统移动应急资源调度的配网恢复.md": {
+    "title": "考虑交通系统移动应急资源调度的配网恢复",
+    "category": "文献",
+    "citation": "Yin Xu, Ying Wang, Jinghan He, Mingyu Su et al.. IEEE Access, 2019, 7, 73899-73912. DOI 10.1109/access.2019.2921017.",
+    "source_url": "https://doi.org/10.1109/access.2019.2921017",
+    "stages": "结果复核；反馈重算与应急资源",
+    "id": "P52",
+    "format": "中文导读",
+    "doi": "10.1109/access.2019.2921017",
+    "original_title": "Resilience-Oriented Distribution System Restoration Considering Mobile Emergency Resource Dispatch in Transportation System",
+    "authors": [
+      "Yin Xu",
+      "Ying Wang",
+      "Jinghan He",
+      "Mingyu Su",
+      "Pinghao Ni"
+    ],
+    "venue": "IEEE Access",
+    "year": 2019,
+    "open_access_url": "https://ieeexplore.ieee.org/ielx7/6287639/8600701/08731929.pdf"
+  },
+  "文献/配电恢复专题扩充/P53-损伤评估与配电恢复的动态抢修资源联合分配.md": {
+    "title": "损伤评估与配电恢复的动态抢修资源联合分配",
+    "category": "文献",
+    "citation": "Ali Jalilian, Babak Taheri, Daniel K. Molzahn. IEEE Transactions on Power Systems, 2025, 40(1), 676-688. DOI 10.1109/tpwrs.2024.3393361.",
+    "source_url": "https://doi.org/10.1109/tpwrs.2024.3393361",
+    "stages": "结果复核；反馈重算与应急资源",
+    "id": "P53",
+    "format": "中文导读",
+    "doi": "10.1109/tpwrs.2024.3393361",
+    "original_title": "Co-Optimization of Damage Assessment and Restoration: A Resilience-Driven Dynamic Crew Allocation for Power Distribution Systems",
+    "authors": [
+      "Ali Jalilian",
+      "Babak Taheri",
+      "Daniel K. Molzahn"
+    ],
+    "venue": "IEEE Transactions on Power Systems",
+    "year": 2025,
+    "open_access_url": "https://arxiv.org/pdf/2309.08704"
+  },
+  "文献/配电恢复专题扩充/P54-能源韧性的度量指标.md": {
+    "title": "能源韧性的度量指标",
+    "category": "文献",
+    "citation": "Paul E. Roege, Zachary A. Collier, James Mancillas, John A. McDonagh et al.. Energy Policy, 2014, 72, 249-256. DOI 10.1016/j.enpol.2014.04.012.",
+    "source_url": "https://doi.org/10.1016/j.enpol.2014.04.012",
+    "stages": "结果复核；反馈重算与应急资源",
+    "id": "P54",
+    "format": "中文导读",
+    "doi": "10.1016/j.enpol.2014.04.012",
+    "original_title": "Metrics for energy resilience",
+    "authors": [
+      "Paul E. Roege",
+      "Zachary A. Collier",
+      "James Mancillas",
+      "John A. McDonagh",
+      "Igor Linkov"
+    ],
+    "venue": "Energy Policy",
+    "year": 2014
+  },
+  "文献/配电恢复专题扩充/P55-配电系统恢复的混合整数线性建模框架.md": {
+    "title": "配电系统恢复的混合整数线性建模框架",
+    "category": "文献",
+    "citation": "Bo Chen, Zhigang Ye, Chen Chen, Jianhui Wang. IEEE Transactions on Power Systems, 2019, 34(3), 1749-1760. DOI 10.1109/tpwrs.2018.2885322.",
+    "source_url": "https://doi.org/10.1109/tpwrs.2018.2885322",
+    "stages": "结果复核；反馈重算与应急资源",
+    "id": "P55",
+    "format": "中文导读",
+    "doi": "10.1109/tpwrs.2018.2885322",
+    "original_title": "Toward a MILP Modeling Framework for Distribution System Restoration",
+    "authors": [
+      "Bo Chen",
+      "Zhigang Ye",
+      "Chen Chen",
+      "Jianhui Wang"
+    ],
+    "venue": "IEEE Transactions on Power Systems",
+    "year": 2019,
+    "open_access_url": "https://www.osti.gov/servlets/purl/1507794"
+  },
+  "文献/配电恢复专题扩充/P56-协调抢修队与冷负荷启动的主动配网动态恢复.md": {
+    "title": "协调抢修队与冷负荷启动的主动配网动态恢复",
+    "category": "文献",
+    "citation": "Kaiyuan Pang, Chongyu Wang, Nikos D. Hatziargyriou, Fushuan Wen. IEEE Transactions on Power Systems, 2024, 39(2), 4699-4713. DOI 10.1109/tpwrs.2023.3309862.",
+    "source_url": "https://doi.org/10.1109/tpwrs.2023.3309862",
+    "stages": "结果复核；反馈重算与应急资源",
+    "id": "P56",
+    "format": "中文导读",
+    "doi": "10.1109/tpwrs.2023.3309862",
+    "original_title": "Dynamic Restoration of Active Distribution Networks by Coordinated Repair Crew Dispatch and Cold Load Pickup",
+    "authors": [
+      "Kaiyuan Pang",
+      "Chongyu Wang",
+      "Nikos D. Hatziargyriou",
+      "Fushuan Wen"
+    ],
+    "venue": "IEEE Transactions on Power Systems",
+    "year": 2024,
+    "open_access_url": "https://osuva.uwasa.fi/bitstreams/12556dc0-cdb5-421a-b1c0-88d0c609850b/download"
+  },
+  "文献/配电恢复专题扩充/S02-GB T 12325-2008 电能质量 供电电压偏差.md": {
+    "title": "GB/T 12325-2008 电能质量 供电电压偏差",
+    "category": "标准",
+    "citation": "国家标准 GB/T 12325-2008，2009-05-01 实施。",
+    "source_url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=75EBBCF838AA40D281EDA854B8F63AD7",
+    "stages": "逐状态电气校核；专业复核",
+    "id": "S02",
+    "format": "中文导读"
+  },
+  "文献/配电恢复专题扩充/S03-GB T 15543-2008 电能质量 三相电压不平衡.md": {
+    "title": "GB/T 15543-2008 电能质量 三相电压不平衡",
+    "category": "标准",
+    "citation": "国家标准 GB/T 15543-2008，2009-05-01 实施。",
+    "source_url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D776F3D3A7E05397BE0A0AB82A",
+    "stages": "逐状态电气校核；专业复核",
+    "id": "S03",
+    "format": "中文导读"
+  },
+  "文献/配电恢复专题扩充/S04-GB T 14285-2023 继电保护和安全自动装置技术规程.md": {
+    "title": "GB/T 14285-2023 继电保护和安全自动装置技术规程",
+    "category": "标准",
+    "citation": "国家标准 GB/T 14285-2023，2024-03-01 实施。",
+    "source_url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=0B4529DE0FF5FCAFE06397BE0A0A46CC",
+    "stages": "专业复核；安全门禁",
+    "id": "S04",
+    "format": "中文导读"
+  },
+  "文献/配电恢复专题扩充/S05-GB T 35732-2025 配电自动化终端技术规范.md": {
+    "title": "GB/T 35732-2025 配电自动化终端技术规范",
+    "category": "标准",
+    "citation": "国家标准 GB/T 35732-2025，2026-07-01 实施，代替 GB/T 35732-2017。",
+    "source_url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=4507EFE13DA0CB6AE06397BE0A0A601F",
+    "stages": "断面与拓扑；故障隔离",
+    "id": "S05",
+    "format": "中文导读"
+  },
+  "文献/配电恢复专题扩充/S06-GB T 33593-2017 分布式电源并网技术要求.md": {
+    "title": "GB/T 33593-2017 分布式电源并网技术要求",
+    "category": "标准",
+    "citation": "国家标准 GB/T 33593-2017；官方目录同时列出 GB/T 33593-2026，后者自 2027-02-01 实施。",
+    "source_url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D81D86D3A7E05397BE0A0AB82A",
+    "stages": "分布式电源；专业复核",
+    "id": "S06",
+    "format": "中文导读"
+  },
+  "文献/配电恢复专题扩充/S07-IEEE 1547-2018 分布式能源并网及互操作.md": {
+    "title": "IEEE 1547-2018 分布式能源并网及互操作",
+    "category": "标准",
+    "citation": "IEEE SA，IEEE Std 1547-2018。",
+    "source_url": "https://standards.ieee.org/ieee/1547/5915/",
+    "stages": "分布式电源；专业复核",
+    "id": "S07",
+    "format": "中文导读"
+  },
+  "文献/配电恢复专题扩充/S08-IEEE 2030.7-2017 微电网控制器功能规范.md": {
+    "title": "IEEE 2030.7-2017 微电网控制器功能规范",
+    "category": "标准",
+    "citation": "IEEE SA，IEEE Std 2030.7-2017，2018 年发布。",
+    "source_url": "https://standards.ieee.org/ieee/2030.7/5941/",
+    "stages": "专业复核；反馈重算",
+    "id": "S08",
+    "format": "中文导读"
+  },
+  "文献/配电恢复专题扩充/S09-GB T 43794-2024 用户供电可靠性评价指标导则.md": {
+    "title": "GB/T 43794-2024 用户供电可靠性评价指标导则",
+    "category": "标准",
+    "citation": "国家标准 GB/T 43794-2024。",
+    "source_url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=CD0D3C646D6B4CCDF7F411AA30DF4DCE",
+    "stages": "结果复核；指标口径",
+    "id": "S09",
+    "format": "中文导读"
+  },
+  "文献/配电恢复专题扩充/B05-Electric Power Distribution Handbook（第2版）.md": {
+    "title": "Electric Power Distribution Handbook（第2版）",
+    "category": "书籍",
+    "citation": "Thomas Allen Short. CRC Press，2014，第 2 版。",
+    "source_url": "https://www.routledge.com/Electric-Power-Distribution-Handbook/Shortah2/p/book/9781315215556",
+    "stages": "逐状态电气校核；专业复核",
+    "id": "B05",
+    "format": "书目与阅读导读"
+  },
+  "文献/配电恢复专题扩充/B06-Protection of Electricity Distribution Networks（第4版）.md": {
+    "title": "Protection of Electricity Distribution Networks（第4版）",
+    "category": "书籍",
+    "citation": "Juan M. Gers、Edward Holmes. The Institution of Engineering and Technology，2022，第 4 版。ISBN 978-1-83953-270-2。",
+    "source_url": "https://shop.theiet.org/protection-of-electricity-distribution-networks-4th-edition",
+    "stages": "专业复核；故障隔离",
+    "id": "B06",
+    "format": "书目与阅读导读"
+  },
+  "文献/配电恢复专题扩充/H03-高级配电管理系统实施指南.md": {
+    "title": "高级配电管理系统实施指南",
+    "category": "技术手册",
+    "citation": "Argonne National Laboratory，2015。报告 ANL/ESD-15/15，OSTI 1212266。",
+    "source_url": "https://www.osti.gov/biblio/1212266/",
+    "stages": "断面与拓扑；故障隔离；反馈重算",
+    "id": "H03",
+    "format": "中文导读"
+  },
+  "文献/配电恢复专题扩充/H04-集中式模型驱动 FLISR 的实验室评估.md": {
+    "title": "集中式模型驱动 FLISR 的实验室评估",
+    "category": "工程资料",
+    "citation": "NREL，2021。会议预印本 NREL/CP-5D00-79745。",
+    "source_url": "https://research-hub.nlr.gov/en/publications/evaluation-of-centralized-model-based-flisr-in-a-lab-setup-prepri/",
+    "stages": "故障隔离；逐状态电气校核",
+    "id": "H04",
+    "format": "中文导读"
+  },
+  "文献/配电恢复专题扩充/H05-IEEE PES 配电网基准测试馈线.md": {
+    "title": "IEEE PES 配电网基准测试馈线",
+    "category": "技术手册",
+    "citation": "IEEE Power & Energy Society，Distribution Test Feeder Working Group。",
+    "source_url": "https://www.ewh.ieee.org/soc/pes/dsacom/testfeeders/index.html",
+    "stages": "候选比选；逐状态电气校核",
+    "id": "H05",
+    "format": "中文导读"
+  },
+  "文献/LARA-LLM-based-Agile-Power-Distribution-Network-Restoration-.md": {
+    "title": "LARA: LLM-based Agile Power Distribution Network Restoration from Disastrous Events",
+    "id": "L09",
+    "citation": "Jishnu Warrier, Heqing Huang, Yuzhang Lin, Sai Qian Zhang. Findings of EACL 2026, 6108–6116.",
+    "source_url": "https://aclanthology.org/2026.findings-eacl.321/",
+    "category": "文献",
+    "stages": "候选比选；恢复序列与智能决策",
+    "format": "公开原文"
+  },
+  "文献/OSTI-配电网故障诊断与恢复综述.md": {
+    "title": "配电网协同恢复策略系统综述",
+    "id": "L10",
+    "citation": "Pedro Eisenkraemer et al. IEEE Access, 14, 30702–30725 (2026). DOI 10.1109/ACCESS.2026.3667471.",
+    "source_url": "https://ieeexplore.ieee.org/abstract/document/11408813",
+    "category": "文献",
+    "stages": "故障诊断；协同恢复；综述",
+    "format": "公开原文"
+  },
+  "文献/灾害场景下配电网灾中响应与恢复-中文期刊-.md": {
+    "title": "极端天气下配电网韧性评估及提升研究综述",
+    "id": "L11",
+    "citation": "王要强、李午祥、韩婧、吕忠涛、梁军。《电力建设》，2025，46(3)：1–15。DOI 10.12204/j.issn.1000-7229.2025.03.001。",
+    "source_url": "https://www.cepc.com.cn/CN/10.12204/j.issn.1000-7229.2025.03.001",
+    "category": "文献",
+    "stages": "任务定义；灾害场景；结果复核",
+    "format": "公开原文"
+  },
+  "文献/配电恢复专题扩充/C01-面向故障恢复的配电网实时拓扑辨识技术研究.md": {
+    "title": "面向故障恢复的配电网实时拓扑辨识技术研究",
+    "category": "文献",
+    "citation": "杨乐、徐正宏、朱莹等。《电力需求侧管理》，2025，27(3)。DOI 10.3969/j.issn.1009-1831.2025.03.018。",
+    "source_url": "https://epjournal.csee.org.cn/zh/article/doi/10.3969/j.issn.1009-1831.2025.03.018/",
+    "stages": "断面与拓扑；故障隔离",
+    "id": "C01",
+    "format": "中文导读",
+    "doi": "10.3969/j.issn.1009-1831.2025.03.018"
+  },
+  "文献/配电恢复专题扩充/C02-基于SEM-MIP状态估计的配电网拓扑辨识方法.md": {
+    "title": "基于SEM-MIP状态估计的配电网拓扑辨识方法",
+    "category": "文献",
+    "citation": "刘博、陈佳漩、李江。《电力系统保护与控制》，2024，52(13)：69–77。DOI 10.19783/j.cnki.pspc.231654。",
+    "source_url": "https://opaj.napstic.cn/periodicalArticle/0120240800351877",
+    "stages": "断面与拓扑",
+    "id": "C02",
+    "format": "中文导读",
+    "doi": "10.19783/j.cnki.pspc.231654"
+  },
+  "文献/配电恢复专题扩充/C03-数据驱动的三相配电网络拓扑与线路参数辨识.md": {
+    "title": "数据驱动的三相配电网络拓扑与线路参数辨识",
+    "category": "文献",
+    "citation": "宁家鑫、刘羽霄、章家维等。《中国电机工程学报》，2021，41(8)：2615–2627。DOI 10.13334/j.0258-8013.pcsee.201520。",
+    "source_url": "https://opaj.napstic.cn/periodicalArticle/0120210403647314",
+    "stages": "断面与拓扑；逐状态电气校核",
+    "id": "C03",
+    "format": "中文导读",
+    "doi": "10.13334/j.0258-8013.pcsee.201520"
+  },
+  "文献/配电恢复专题扩充/C04-计及分布式可再生能源发电的配电网应急供电恢复策略.md": {
+    "title": "计及分布式可再生能源发电的配电网应急供电恢复策略",
+    "category": "文献",
+    "citation": "刘家妤、张琪祁、王颖、许寅。《全球能源互联网》，2020，3(6)：600–606。DOI 10.19705/j.cnki.issn2096-5125.2020.06.007。",
+    "source_url": "https://www.gei-journal.com/cn/upload/files/2020/10/issn2096-5125202006007.pdf",
+    "stages": "候选比选；分布式电源",
+    "id": "C04",
+    "format": "中文导读",
+    "doi": "10.19705/j.cnki.issn2096-5125.2020.06.007"
+  },
+  "文献/配电恢复专题扩充/C05-考虑分布式电源的配电网灾中-灾后两阶段协同韧性恢复决策.md": {
+    "title": "考虑分布式电源的配电网灾中-灾后两阶段协同韧性恢复决策",
+    "category": "文献",
+    "citation": "刘玉玲、张峰、张刚、丁磊。《电力系统自动化》，2024(2)：48–59。",
+    "source_url": "https://coaa.istic.ac.cn/openjournal/periodicalArticle/0120240200054079",
+    "stages": "候选比选；反馈重算",
+    "id": "C05",
+    "format": "中文导读"
+  },
+  "文献/配电恢复专题扩充/C06-基于灾害场景预估的配电系统韧性两阶段故障恢复策略.md": {
+    "title": "基于灾害场景预估的配电系统韧性两阶段故障恢复策略",
+    "category": "文献",
+    "citation": "孔惠文、马静、程鹏、贾利民。《电网技术》，2024(9)：3812–3821。DOI 10.13335/j.1000-3673.pst.2024.0327。",
+    "source_url": "https://coaa.istic.ac.cn/openjournal/periodicalArticle/0120241000039613",
+    "stages": "任务定义；反馈重算",
+    "id": "C06",
+    "format": "中文导读",
+    "doi": "10.13335/j.1000-3673.pst.2024.0327"
+  },
+  "文献/配电恢复专题扩充/C07-计及故障维修与网络重构的灾后配电网综合调度策略.md": {
+    "title": "计及故障维修与网络重构的灾后配电网综合调度策略",
+    "category": "文献",
+    "citation": "汪涛、武传涛、随权等。《中国电机工程学报》，2024，44(5)：1764–1776。DOI 10.13334/j.0258-8013.pcsee.221945。",
+    "source_url": "https://opaj.napstic.cn/periodicalArticle/0120240307558793",
+    "stages": "候选比选；反馈重算",
+    "id": "C07",
+    "format": "中文导读",
+    "doi": "10.13334/j.0258-8013.pcsee.221945"
+  },
+  "文献/配电恢复专题扩充/C08-考虑灾后交通流量的新型配电网紧急抢修及供电恢复策略.md": {
+    "title": "考虑灾后交通流量的新型配电网紧急抢修及供电恢复策略",
+    "category": "文献",
+    "citation": "赵晶晶、马闻鹤、宋扬洋、周鑫怡、方立恒。《南方电网技术》，2025，19(5)：61–72、82。",
+    "source_url": "https://opaj.napstic.cn/periodicalArticle/0120250700890695",
+    "stages": "反馈重算；移动资源",
+    "id": "C08",
+    "format": "中文导读"
+  },
+  "文献/配电恢复专题扩充/C09-冷负荷效应下受损配电网两阶段恢复策略.md": {
+    "title": "冷负荷效应下受损配电网两阶段恢复策略",
+    "category": "文献",
+    "citation": "张永朋、吴丽珍、魏建平、陈伟。《电力科学与技术学报》，2025，40(2)。DOI 10.19781/j.issn.1673-9140.2025.02.016。",
+    "source_url": "https://dlkjxb.csust.edu.cn/dlgcjs/article/pdf/20250216",
+    "stages": "动作顺序；逐状态电气校核",
+    "id": "C09",
+    "format": "中文导读",
+    "doi": "10.19781/j.issn.1673-9140.2025.02.016"
+  },
+  "文献/配电恢复专题扩充/C10-考虑动态互联微电网与网络重构的弹性配电网多源序贯协同供电恢复方法.md": {
+    "title": "考虑动态互联微电网与网络重构的弹性配电网多源序贯协同供电恢复方法",
+    "category": "文献",
+    "citation": "王治然、杨祺铭、黄玉雄等。《电力建设》，2025，46(9)：13–26。DOI 10.12204/j.issn.1000-7229.2025.09.002。",
+    "source_url": "https://www.cepc.com.cn/CN/abstract/article/1000-7229/7049",
+    "stages": "动作顺序；专业复核",
+    "id": "C10",
+    "format": "中文导读",
+    "doi": "10.12204/j.issn.1000-7229.2025.09.002"
+  }
+}
