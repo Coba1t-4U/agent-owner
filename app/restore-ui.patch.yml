@@ -1,0 +1,11 @@
+# 新型配电系统恢复智能体：在 DSH 之上换品牌 + 挂领域工具
+- id: ui-brand-official
+  disabled: true
+- id: locale
+  config:
+    preference: zh
+- insert:
+    - id: ui-restore-brand
+      name: "./packages/client/ui-restore-brand/lib/index.js"
+    - id: tool-restore-agent
+      name: "./packages/tool/tool-restore-agent/lib/index.js"
