@@ -12,9 +12,11 @@ import queue
 import threading
 import tkinter as tk
 from pathlib import Path
-from tkinter import messagebox, ttk
+from tkinter import filedialog, messagebox, ttk
 
 from . import __version__
+from . import kb as kbmod
+from . import llm
 from .llm_local import status as llm_status
 from .opendss_engine import engine_info
 from .pipeline import analyze
@@ -195,30 +197,47 @@ class App(tk.Tk):
         badge = tk.Label(row, text="预览版", bg="#23262c", fg=DIM, font=FONT_S, padx=8, pady=2)
         badge.pack(side="left", padx=(10, 0))
 
-        # 组合框（圆角）
-        comp = tk.Canvas(box, width=620, height=104, bg=BG, highlightthickness=0, bd=0)
+        # 组合框（圆角）：算例 + 模型 + 知识库
+        comp = tk.Canvas(box, width=660, height=150, bg=BG, highlightthickness=0, bd=0)
         comp.pack(pady=(26, 0))
-        round_rect(comp, 1, 1, 619, 103, 16, fill=PANEL, outline=LINE)
-        comp.create_text(22, 26, text="选择算例后开始：断面 → 隔离 → 候选 → 三相校核 → 证据",
+        round_rect(comp, 1, 1, 659, 149, 18, fill=PANEL, outline=LINE)
+        comp.create_text(22, 24, text="描述你想要的恢复任务：断面 → 隔离 → 候选 → 三相校核 → 证据",
                          fill=DIM2, anchor="w", font=FONT)
 
+        def combo(parent, var, values, width):
+            cb = ttk.Combobox(parent, textvariable=var, values=values, state="readonly",
+                              width=width, font=FONT)
+            return cb
+
         self.case_var = tk.StringVar(value=(self.selected or (self.cases[0] if self.cases else "（无算例）")))
-        menu = tk.OptionMenu(comp, self.case_var, *(self.cases or ["（无算例）"]))
-        menu.configure(bg=PANEL2, fg=TXT, activebackground="#2a2d33", activeforeground=TXT,
-                       highlightthickness=0, bd=0, font=FONT, anchor="w", width=18)
-        menu["menu"].configure(bg=PANEL2, fg=TXT, activebackground="#2a2d33",
-                               activeforeground=TXT, font=FONT)
-        comp.create_window(20, 66, window=menu, anchor="w", width=210, height=30)
+        case_cb = combo(comp, self.case_var, self.cases or ["（无算例）"], 22)
+        comp.create_window(20, 62, window=case_cb, anchor="w", width=250, height=30)
+
+        self.kb_var = tk.StringVar(value=self._kb_choice_label())
+        kb_cb = combo(comp, self.kb_var, self._kb_choices(), 16)
+        comp.create_window(20, 108, window=kb_cb, anchor="w", width=200, height=28)
+
+        self.model_var = tk.StringVar(value=self._model_choice_label())
+        model_cb = combo(comp, self.model_var, self._model_choices(), 18)
+        comp.create_window(232, 108, window=model_cb, anchor="w", width=220, height=28)
 
         go = tk.Canvas(comp, width=120, height=34, bg=PANEL, highlightthickness=0, bd=0)
         round_rect(go, 1, 1, 119, 33, 9, fill=ACCENT, outline="")
         go.create_text(60, 17, text="开始分析", fill="#04140a", font=("Microsoft YaHei UI", 9, "bold"))
         go.bind("<Button-1>", lambda e: self._start())
-        comp.create_window(590, 66, window=go, anchor="e", width=120, height=34)
+        comp.create_window(630, 100, window=go, anchor="e", width=120, height=34)
 
         tip = ("失电母线将根据故障断面自动识别；候选排序按重要负荷优先，"
                "保护定值缺失时结论为条件候选。")
         tk.Label(box, text=tip, bg=BG, fg=DIM2, font=FONT_S).pack(pady=(16, 0))
+
+        st = llm.status()
+        mrow = tk.Frame(box, bg=BG)
+        mrow.pack(pady=(10, 0))
+        tk.Label(mrow, text="模型：%s" % st["label"], bg=BG, fg=DIM2, font=FONT_S).pack(side="left")
+        link = tk.Label(mrow, text="更换", bg=BG, fg=BLUE, font=FONT_S, cursor="hand2")
+        link.pack(side="left", padx=(8, 0))
+        link.bind("<Button-1>", lambda e: self._nav("settings"))
 
     def show_results(self) -> None:
         self.active = "detail"
@@ -324,22 +343,143 @@ class App(tk.Tk):
 
     def _show_settings(self) -> None:
         self._clear()
+        self.active = "settings"
         box = tk.Frame(self.view, bg=BG)
-        box.pack(fill="both", expand=True, padx=22, pady=18)
-        tk.Label(box, text="设置", bg=BG, fg=TXT, font=("Microsoft YaHei UI", 12, "bold")).pack(anchor="w")
-        e, l = engine_info(), llm_status()
-        info = [
-            ("计算引擎", "OpenDSS %s（%s）" % (e.get("version") or "?", "可用" if e.get("ok") else "不可用")),
-            ("本地模型", l["model"] if l["available"] else "未找到"),
-            ("模型后端", "llama.cpp llama-server，端口 8391 起"),
-            ("智能体版本", __version__),
-            ("工程目录", str(ROOT)),
-        ]
-        for k, v in info:
-            row = tk.Frame(box, bg=PANEL)
-            row.pack(fill="x", pady=3)
-            tk.Label(row, text=k, bg=PANEL, fg=DIM, font=FONT_S, width=12, anchor="w").pack(side="left", padx=12, pady=9)
-            tk.Label(row, text=v, bg=PANEL, fg=TXT, font=FONT, anchor="w").pack(side="left")
+        box.pack(fill="both", expand=True, padx=22, pady=16)
+        tk.Label(box, text="设置", bg=BG, fg=TXT, font=("Microsoft YaHei UI", 12, "bold")).pack(anchor="w", pady=(0, 10))
+
+        # ---- 模型 ----
+        m = tk.Frame(box, bg=PANEL)
+        m.pack(fill="x", pady=(0, 12))
+        tk.Label(m, text="模型", bg=PANEL, fg="#c7d6ec", font=FONT_M, anchor="w").pack(fill="x", padx=14, pady=(12, 4))
+
+        cfg = llm.load_config()
+        self.cfg_provider = tk.StringVar(value=cfg.get("provider", "local"))
+        self.cfg_model = tk.StringVar(value=cfg.get("model", ""))
+        self.cfg_base = tk.StringVar(value=cfg.get("base_url", ""))
+        self.cfg_key = tk.StringVar(value=cfg.get("api_key", ""))
+
+        grid = tk.Frame(m, bg=PANEL)
+        grid.pack(fill="x", padx=14, pady=(0, 6))
+        tk.Label(grid, text="提供方", bg=PANEL, fg=DIM, font=FONT_S, width=8, anchor="w").grid(row=0, column=0, sticky="w", pady=4)
+        prov = ttk.Combobox(grid, textvariable=self.cfg_provider, state="readonly", width=44,
+                            values=["local", "openai"], font=FONT)
+        prov.grid(row=0, column=1, sticky="w", pady=4)
+        tk.Label(grid, text="本地=llama.cpp；openai=任意 OpenAI 兼容接口（DeepSeek、vLLM、自建网关）",
+                 bg=PANEL, fg=DIM2, font=FONT_S).grid(row=0, column=2, sticky="w", padx=10)
+
+        def field(row: int, label: str, var: tk.StringVar, show: str | None = None):
+            tk.Label(grid, text=label, bg=PANEL, fg=DIM, font=FONT_S, width=8, anchor="w").grid(row=row, column=0, sticky="w", pady=4)
+            ent = tk.Entry(grid, textvariable=var, bg=PANEL2, fg=TXT, insertbackground=TXT,
+                           borderwidth=0, highlightthickness=1, highlightbackground=LINE,
+                           highlightcolor=LINE, font=FONT, width=44, show=show or "")
+            ent.grid(row=row, column=1, sticky="w", pady=4, ipady=3)
+            return ent
+
+        field(1, "模型名", self.cfg_model)
+        field(2, "Base URL", self.cfg_base)
+        field(3, "API Key", self.cfg_key, show="•")
+
+        bar = tk.Frame(m, bg=PANEL)
+        bar.pack(fill="x", padx=14, pady=(4, 12))
+        tk.Button(bar, text="保存", command=self._save_llm, bg="#202227", fg=TXT, bd=0,
+                  font=FONT, padx=14, pady=4, activebackground="#2a2d33").pack(side="left")
+        tk.Button(bar, text="测试连接", command=self._test_llm, bg="#202227", fg=TXT, bd=0,
+                  font=FONT, padx=14, pady=4, activebackground="#2a2d33").pack(side="left", padx=(8, 0))
+        self.llm_status_lbl = tk.Label(bar, text="", bg=PANEL, fg=DIM, font=FONT_S, anchor="w")
+        self.llm_status_lbl.pack(side="left", padx=12)
+        self._refresh_llm_status()
+
+        # ---- 知识库 ----
+        k = tk.Frame(box, bg=PANEL)
+        k.pack(fill="both", expand=True)
+        head = tk.Frame(k, bg=PANEL)
+        head.pack(fill="x", padx=14, pady=(12, 4))
+        tk.Label(head, text="知识库", bg=PANEL, fg="#c7d6ec", font=FONT_M).pack(side="left")
+        self.kb_stat = tk.Label(head, text="", bg=PANEL, fg=DIM2, font=FONT_S)
+        self.kb_stat.pack(side="left", padx=12)
+        tk.Button(head, text="添加文档…", command=self._kb_add, bg="#202227", fg=TXT, bd=0,
+                  font=FONT, padx=12, pady=3, activebackground="#2a2d33").pack(side="right")
+        tk.Button(head, text="移除选中", command=self._kb_del, bg="#202227", fg=TXT, bd=0,
+                  font=FONT, padx=12, pady=3, activebackground="#2a2d33").pack(side="right", padx=(0, 8))
+
+        tk.Label(k, text="知识库只提供方法、定义与流程说明；回答里的数值一律取自本次运行结果。",
+                 bg=PANEL, fg=DIM2, font=FONT_S, anchor="w").pack(fill="x", padx=14)
+
+        self.kb_list = tk.Listbox(k, bg=PANEL2, fg=TXT, selectbackground="#1d3a5c",
+                                  borderwidth=0, highlightthickness=0, font=FONT, activestyle="none")
+        self.kb_list.pack(fill="both", expand=True, padx=14, pady=(6, 12))
+        self._refresh_kb()
+
+    # ---------- 设置动作 ----------
+    def _collect_cfg(self) -> dict:
+        return {
+            "provider": self.cfg_provider.get(),
+            "model": self.cfg_model.get().strip(),
+            "base_url": self.cfg_base.get().strip(),
+            "api_key": self.cfg_key.get().strip(),
+        }
+
+    def _save_llm(self) -> None:
+        llm.save_config(self._collect_cfg())
+        self._refresh_llm_status()
+        self.llm_status_lbl.configure(text="已保存（llm.json，不入库）", fg=ACCENT)
+
+    def _test_llm(self) -> None:
+        cfg = self._collect_cfg()
+        llm.save_config(cfg)
+        self.llm_status_lbl.configure(text="测试中…", fg=DIM)
+
+        def work():
+            r = llm.test_connection(cfg)
+            msg = ("连通：%s（%s）" % (r.get("model"), r.get("source"))) if r.get("ok") else ("失败：%s" % r.get("error"))
+            self.q.put(("llm_test", (r.get("ok"), msg)))
+
+        threading.Thread(target=work, daemon=True).start()
+
+    def _refresh_llm_status(self) -> None:
+        st = llm.status()
+        color = ACCENT if st["available"] else AMBER
+        self.llm_status_lbl.configure(
+            text="当前：%s · %s%s" % (st["label"], st["model"], "" if st["available"] else "（不可用）"),
+            fg=color)
+
+    def _refresh_kb(self) -> None:
+        docs = kbmod.list_docs()
+        st = kbmod.stats()
+        self.kb_stat.configure(text="%d 个文档 / %d 个片段" % (st["docs"], st["chunks"]))
+        self.kb_list.delete(0, "end")
+        self._kb_docs = docs
+        for d in docs:
+            self.kb_list.insert("end", "  %s   （%d 段）" % (d["title"], d["chunks"]))
+
+    def _kb_add(self) -> None:
+        paths = filedialog.askopenfilenames(
+            title="选择要入库的文档",
+            filetypes=[("文本文档", "*.txt *.md *.docx"), ("PDF（需 pypdf）", "*.pdf"), ("全部文件", "*.*")])
+        if not paths:
+            return
+        ok, fail = [], []
+        for path in paths:
+            try:
+                r = kbmod.add_document(path)
+                ok.append("%s（%d 段）" % (r["title"], r["chunks"]))
+            except Exception as exc:  # noqa: BLE001
+                fail.append("%s：%s" % (Path(path).name, exc))
+        self._refresh_kb()
+        msg = "已入库：" + "、".join(ok) if ok else "没有文档入库"
+        if fail:
+            msg += "\n失败：" + "；".join(fail)
+        messagebox.showinfo("知识库", msg)
+
+    def _kb_del(self) -> None:
+        sel = self.kb_list.curselection()
+        if not sel:
+            return
+        doc = self._kb_docs[sel[0]]
+        if messagebox.askyesno("知识库", "移除《%s》？" % doc["title"]):
+            kbmod.delete_doc(doc["id"])
+            self._refresh_kb()
 
     # ---------- 数据 ----------
     def _load_cases(self) -> None:
@@ -364,9 +504,42 @@ class App(tk.Tk):
             if hasattr(self, "case_var"):
                 self.case_var.set(self.selected)
 
+    # ---------- 组合框选项 ----------
+    def _model_choices(self) -> list[str]:
+        return ["本地 Qwen2.5-3B", "在线接口（OpenAI 兼容）"]
+
+    def _model_choice_label(self) -> str:
+        return "本地 Qwen2.5-3B" if llm.load_config().get("provider") == "local" else "在线接口（OpenAI 兼容）"
+
+    def _apply_model_choice(self) -> None:
+        cfg = llm.load_config()
+        cfg["provider"] = "local" if self.model_var.get().startswith("本地") else "openai"
+        llm.save_config(cfg)
+
+    def _kb_choices(self) -> list[str]:
+        out = ["全部文档", "关闭知识库"]
+        for d in kbmod.list_docs():
+            out.append("仅：" + d["title"])
+        return out
+
+    def _kb_choice_label(self) -> str:
+        return "全部文档" if kbmod.stats()["docs"] else "关闭知识库"
+
+    def _kb_filter(self) -> tuple[bool, list[int] | None]:
+        choice = self.kb_var.get() if hasattr(self, "kb_var") else "全部文档"
+        if choice.startswith("关闭"):
+            return False, None
+        if choice.startswith("仅："):
+            title = choice[2:]
+            ids = [d["id"] for d in kbmod.list_docs() if d["title"] == title]
+            return True, ids or None
+        return True, None
+
     def _start(self) -> None:
         if hasattr(self, "case_var"):
             self.selected = self.case_var.get()
+        if hasattr(self, "model_var"):
+            self._apply_model_choice()
         self._run()
 
     def _new(self) -> None:
@@ -414,6 +587,9 @@ class App(tk.Tk):
                     self.answer.configure(text=str(payload))
                 elif kind == "answer_err":
                     self.answer.configure(text=str(payload))
+                elif kind == "llm_test":
+                    ok, msg = payload
+                    self.llm_status_lbl.configure(text=msg, fg=ACCENT if ok else RED)
         except queue.Empty:
             pass
         self.after(120, self._drain)
@@ -455,9 +631,19 @@ class App(tk.Tk):
 
         def work():
             try:
-                r = qa_answer(q, self.result)
-                tag = "本地模型" if r["source"] == "local-llm" else "规则模板"
-                self.q.put(("answer", r["answer"] + "\n\n[来源：%s]" % tag))
+                use_kb, doc_ids = self._kb_filter()
+                r = qa_answer(q, self.result, use_kb=use_kb, kb_filter=doc_ids)
+                tag = {"local": "本地模型", "openai": "在线模型",
+                       "local-fallback": "本地模型（在线接口失败已降级）",
+                       "rule": "规则模板"}.get(r.get("source"), r.get("source") or "未知")
+                text = r["answer"] + "\n\n[来源：%s" % tag
+                if r.get("model"):
+                    text += " · %s" % r["model"]
+                text += "]"
+                if r.get("kb_refs"):
+                    text += "\n[知识库：%s]" % "；".join(
+                        "%s 第%d段" % (x["title"], x["seq"]) for x in r["kb_refs"][:3])
+                self.q.put(("answer", text))
             except Exception as exc:  # noqa: BLE001
                 self.q.put(("answer_err", "提问失败：%s" % exc))
 

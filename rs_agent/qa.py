@@ -11,7 +11,8 @@ import json
 from pathlib import Path
 from typing import Optional
 
-from .llm_local import chat, status as llm_status
+from . import kb as kbmod
+from . import llm
 
 
 def build_context(result: dict) -> str:
@@ -42,13 +43,32 @@ def build_context(result: dict) -> str:
     return "\n".join(lines)
 
 
-def answer(question: str, result: dict, allow_llm: bool = True) -> dict:
+def answer(question: str, result: dict, allow_llm: bool = True, use_kb: bool = True,
+           kb_filter: list[int] | None = None) -> dict:
+    """证据 + 知识库 → 模型；模型不可用时退回规则模板。"""
     ctx = build_context(result)
+    hits = kbmod.search(question, 4, kb_filter) if use_kb else []
+    kb_ctx = kbmod.build_context(question, 4, doc_ids=kb_filter) if hits else ""
+    prompt_ctx = ctx
+    if kb_ctx:
+        prompt_ctx += ("\n\n【知识库片段：只用于方法、定义与流程说明，"
+                       "禁止把其中的示例数值当作本次运行结果】\n" + kb_ctx)
     if allow_llm:
-        text = chat(question, ctx)
-        if text:
-            return {"answer": text, "source": "local-llm", "model": llm_status()["model"], "context": ctx}
-    return {"answer": _rule_answer(question, result), "source": "rule", "context": ctx}
+        r = llm.chat(question, prompt_ctx)
+        if r.get("text"):
+            return {
+                "answer": r["text"],
+                "source": r.get("source") or "local",
+                "model": r.get("model"),
+                "kb_refs": [{"title": h["title"], "seq": h["seq"] + 1} for h in hits],
+                "context": prompt_ctx,
+            }
+    refs = "；".join("%s 第%d段" % (h["title"], h["seq"] + 1) for h in hits[:3])
+    ans = _rule_answer(question, result)
+    if refs:
+        ans += "\n（检索到的资料：%s）" % refs
+    return {"answer": ans, "source": "rule", "kb_refs": [{"title": h["title"], "seq": h["seq"] + 1} for h in hits],
+            "context": prompt_ctx}
 
 
 def _rule_answer(question: str, result: dict) -> str:
