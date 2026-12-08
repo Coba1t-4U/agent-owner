@@ -136,11 +136,11 @@ class App(tk.Tk):
                  font=("Microsoft YaHei UI", 10), anchor="w").pack(fill="x", padx=12, pady=(10, 4))
         cols = ("id", "tie", "load", "ess", "concl")
         self.tree = ttk.Treeview(table_card, columns=cols, show="headings", height=10)
-        heads = {"id": ("候选", 60), "tie": ("联络", 70), "load": ("恢复kW", 80),
-                 "ess": ("重要kW", 80), "concl": ("结论", 100)}
+        heads = {"id": ("候选", 70), "tie": ("联络", 80), "load": ("恢复kW", 95),
+                 "ess": ("重要kW", 95), "concl": ("结论", 110)}
         for c in cols:
-            self.tree.heading(c, text=heads[c][0])
-            self.tree.column(c, width=heads[c][1], anchor="w")
+            self.tree.heading(c, text=heads[c][0], anchor="w")
+            self.tree.column(c, width=heads[c][1], anchor="w", stretch=True)
         self.tree.pack(fill="both", expand=True, padx=10, pady=(0, 10))
         self.tree.bind("<<TreeviewSelect>>", self._on_cand)
 
